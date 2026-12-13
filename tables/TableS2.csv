@@ -1,0 +1,11 @@
+Supplementary Table S2. Definitions of the eight conventional comparators.
+Method,Measurement source,Definition of the score,Cut-off for sensitivity and specificity,Continuous score used for the AUC
+"Sokolow-Lyon, in-house",In-house algorithm (Supplementary Methods),"SV1 + max(RV5, RV6)",≥3.5 mV,Voltage
+"Cornell voltage, in-house",In-house algorithm (Supplementary Methods),RaVL + SV3,">2.8 mV in men, >2.0 mV in women","Voltage, plus 0.8 mV in women"
+"Sokolow-Lyon, 12SL",GE Marquette 12SL measurements (PTB-XL+),"SV1 + max(RV5, RV6)",≥3.5 mV,Voltage
+"Cornell voltage, 12SL",GE Marquette 12SL measurements (PTB-XL+),RaVL + SV3,">2.8 mV in men, >2.0 mV in women","Voltage, plus 0.8 mV in women"
+"Cornell product, 12SL",GE Marquette 12SL measurements (PTB-XL+),"(RaVL + SV3, plus 0.6 mV in women) × QRS duration, with voltage in mm (10 mm = 1 mV) and duration in ms","≥2,440 mm·ms",Product
+"Peguero-Lo Presti, 12SL",GE Marquette 12SL measurements (PTB-XL+),Deepest S wave in any lead + SV4,"≥2.8 mV in men, ≥2.3 mV in women","Voltage, plus 0.5 mV in women"
+"Romhilt-Estes points, 12SL (approximate)",GE Marquette 12SL measurements (PTB-XL+),"Points: voltage (R or S ≥2.0 mV in a limb lead, S ≥3.0 mV in V1 or V2, or R ≥3.0 mV in V5 or V6) 3; ST depression ≥0.05 mV with a negative T wave in V5 or V6 3; P terminal force in V1 (negative P amplitude ≤0.1 mV with negative duration ≥40 ms) 3; frontal QRS axis ≤−30° 2; QRS duration ≥90 ms 1; R peak time in V5 or V6 ≥50 ms 1",≥5 points (≥4 points reported in Supplementary Table S4),Points
+GE 12SL LVH statement,GE Marquette 12SL statements (PTB-XL+),"Grade 4: statement code LVH2 (""left ventricular hypertrophy""); 3: LVH (""voltage criteria for left ventricular hypertrophy""); 2: LVH3 (""moderate voltage criteria for LVH, may be normal variant""); 1: QRSV (""minimal voltage criteria for LVH, may be normal variant""); 0: none",Grade ≥3 (LVH2 or LVH issued),Grade 0 to 4
+"All amplitudes in mV; S-wave amplitudes taken as positive magnitudes. The Romhilt-Estes score could only be approximated because 12SL does not release the ST-T and P-wave morphology classes used in the original score. Each continuous score is the quantity a clinician would compare with the cut-off, adjusted for sex where the published cut-off is sex-specific, so that one cut-off applies to all ECGs."

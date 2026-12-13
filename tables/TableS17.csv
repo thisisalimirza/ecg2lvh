@@ -1,0 +1,26 @@
+Supplementary Table S17. Occlusion and amplitude-perturbation analysis of the millivolt model.
+Condition,Type,Test AUC,Change from unoccluded AUC
+Lead I,single lead,0.946,−0.008
+Lead II,single lead,0.954,+0.001
+Lead III,single lead,0.949,−0.004
+Lead aVR,single lead,0.952,−0.002
+Lead aVL,single lead,0.946,−0.007
+Lead aVF,single lead,0.954,+0.000
+Lead V1,single lead,0.944,−0.009
+Lead V2,single lead,0.940,−0.013
+Lead V3,single lead,0.953,−0.001
+Lead V4,single lead,0.949,−0.004
+Lead V5,single lead,0.911,−0.043
+Lead V6,single lead,0.947,−0.006
+Limb leads,lead group,0.896,−0.057
+Precordial leads,lead group,0.754,−0.200
+"Lateral (I, aVL, V5, V6)",lead group,0.745,−0.208
+"Sokolow-Lyon leads (V1, V5, V6)",lead group,0.814,−0.139
+"Cornell leads (aVL, V3)",lead group,0.949,−0.004
+P wave (-280 to -80 ms),segment,0.888,−0.065
+QRS (-60 to +80 ms),segment,0.795,−0.159
+ST-T (+80 to +440 ms),segment,0.942,−0.011
+QRS windows only (all else occluded),segment,0.938,−0.016
+All leads scaled x0.5,amplitude,0.896,−0.057
+All leads scaled x2,amplitude,0.942,−0.011
+"PTB-XL test fold, seed-42 millivolt model, unoccluded AUC 0.953. Occluded samples set to 0 mV after per-lead mean removal; time windows aligned to detected QRS complexes (median 12 beats per ECG). Descriptive: occlusion shows what the trained network is sensitive to, not what causes the label."

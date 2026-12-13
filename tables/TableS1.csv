@@ -1,0 +1,8 @@
+Supplementary Table S1. Input configurations: validation-only selection criterion and exploratory test-fold comparison.
+Input configuration,"Validation AUC, seed 42","Validation AUC, seed 1","Validation AUC, seed 2","Test AUC, seed 42 (exploratory)"
+Calibrated millivolts,0.952,0.953,0.952,0.953
+Per-lead standardized plus per-lead amplitudes,0.933,Not trained,Not trained,0.938
+One scale per recording,0.905,Not trained,Not trained,0.904
+Per-lead standardized,0.892,0.900,0.895,0.892
+Highest minus next validation AUC (95% CI); P,0.019 (0.006–0.032); 0.005,0.053 (0.036–0.070); 3.9×10^−10,0.057 (0.039–0.074); 1.9×10^−10,—
+Validation fold 9 and test fold 10 of PTB-XL. The configuration with the highest validation AUC is the millivolt input in every seed. Seeds 1 and 2 were trained only for millivolt and per-lead standardized input. Differences between configurations by paired DeLong tests on the validation fold. The test-fold comparison of configurations is exploratory: test results of all four configurations were known when the primary model was designated.

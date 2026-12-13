@@ -1,0 +1,548 @@
+[
+ {
+  "check": "test ECGs",
+  "passed": true,
+  "recomputed": "2198",
+  "reported": "2198"
+ },
+ {
+  "check": "test LVH",
+  "passed": true,
+  "recomputed": "214",
+  "reported": "214"
+ },
+ {
+  "check": "test patients",
+  "passed": true,
+  "recomputed": "1904",
+  "reported": "1904"
+ },
+ {
+  "check": "total LVH patients",
+  "passed": true,
+  "recomputed": "1904",
+  "reported": "1904"
+ },
+ {
+  "check": "patient overlap test/train",
+  "passed": true,
+  "recomputed": "0",
+  "reported": "0"
+ },
+ {
+  "check": "folds_raw_mv_s42 test AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.9533181338558939",
+  "reported": "0.9533181338558939"
+ },
+ {
+  "check": "folds_raw_mv_s42 test AP (sklearn)",
+  "passed": true,
+  "recomputed": "0.7462438589930263",
+  "reported": "0.7462438589930263"
+ },
+ {
+  "check": "folds_raw_mv_s42 summary.json AUC",
+  "passed": true,
+  "recomputed": "0.9533181338558939",
+  "reported": "0.9533181338558939"
+ },
+ {
+  "check": "folds_raw_mv_s1 test AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.9523501092854989",
+  "reported": "0.9523501092854989"
+ },
+ {
+  "check": "folds_raw_mv_s1 test AP (sklearn)",
+  "passed": true,
+  "recomputed": "0.7426565985264219",
+  "reported": "0.7426565985264219"
+ },
+ {
+  "check": "folds_raw_mv_s1 summary.json AUC",
+  "passed": true,
+  "recomputed": "0.9523501092854989",
+  "reported": "0.9523501092854989"
+ },
+ {
+  "check": "folds_raw_mv_s2 test AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.9519238016279772",
+  "reported": "0.9519238016279771"
+ },
+ {
+  "check": "folds_raw_mv_s2 test AP (sklearn)",
+  "passed": true,
+  "recomputed": "0.7482995536462925",
+  "reported": "0.7482995536462925"
+ },
+ {
+  "check": "folds_raw_mv_s2 summary.json AUC",
+  "passed": true,
+  "recomputed": "0.9519238016279772",
+  "reported": "0.9519238016279771"
+ },
+ {
+  "check": "folds_zlead_s42 test AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.8918591724449804",
+  "reported": "0.8918591724449804"
+ },
+ {
+  "check": "folds_zlead_s42 test AP (sklearn)",
+  "passed": true,
+  "recomputed": "0.553447150219844",
+  "reported": "0.553447150219844"
+ },
+ {
+  "check": "folds_zlead_s42 summary.json AUC",
+  "passed": true,
+  "recomputed": "0.8918591724449804",
+  "reported": "0.8918591724449804"
+ },
+ {
+  "check": "folds_zlead_s1 test AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.8937575369309617",
+  "reported": "0.8937575369309617"
+ },
+ {
+  "check": "folds_zlead_s1 test AP (sklearn)",
+  "passed": true,
+  "recomputed": "0.5579996087104884",
+  "reported": "0.5579996087104884"
+ },
+ {
+  "check": "folds_zlead_s1 summary.json AUC",
+  "passed": true,
+  "recomputed": "0.8937575369309617",
+  "reported": "0.8937575369309617"
+ },
+ {
+  "check": "folds_zlead_s2 test AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.8938211297859511",
+  "reported": "0.8938211297859512"
+ },
+ {
+  "check": "folds_zlead_s2 test AP (sklearn)",
+  "passed": true,
+  "recomputed": "0.5390960554304884",
+  "reported": "0.5390960554304884"
+ },
+ {
+  "check": "folds_zlead_s2 summary.json AUC",
+  "passed": true,
+  "recomputed": "0.8938211297859511",
+  "reported": "0.8938211297859512"
+ },
+ {
+  "check": "folds_global_s42 test AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.9042220945131142",
+  "reported": "0.9042220945131143"
+ },
+ {
+  "check": "folds_global_s42 test AP (sklearn)",
+  "passed": true,
+  "recomputed": "0.5920646145402227",
+  "reported": "0.5920646145402227"
+ },
+ {
+  "check": "folds_global_s42 summary.json AUC",
+  "passed": true,
+  "recomputed": "0.9042220945131142",
+  "reported": "0.9042220945131143"
+ },
+ {
+  "check": "folds_zlead_amp_s42 test AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.9376177645462767",
+  "reported": "0.9376177645462768"
+ },
+ {
+  "check": "folds_zlead_amp_s42 test AP (sklearn)",
+  "passed": true,
+  "recomputed": "0.6888334341133847",
+  "reported": "0.6888334341133847"
+ },
+ {
+  "check": "folds_zlead_amp_s42 summary.json AUC",
+  "passed": true,
+  "recomputed": "0.9376177645462767",
+  "reported": "0.9376177645462768"
+ },
+ {
+  "check": "raw_mv mean",
+  "passed": true,
+  "recomputed": "0.9525306815897899",
+  "reported": "0.9525306815897899"
+ },
+ {
+  "check": "raw_mv SD",
+  "passed": true,
+  "recomputed": "0.0007144895788320709",
+  "reported": "0.0007144895788320709"
+ },
+ {
+  "check": "validation F1-max threshold",
+  "passed": true,
+  "recomputed": "0.7660156488418579",
+  "reported": "0.7660156488418579"
+ },
+ {
+  "check": "operating point tp",
+  "passed": true,
+  "recomputed": "147",
+  "reported": "147"
+ },
+ {
+  "check": "operating point fp",
+  "passed": true,
+  "recomputed": "66",
+  "reported": "66"
+ },
+ {
+  "check": "operating point fn",
+  "passed": true,
+  "recomputed": "67",
+  "reported": "67"
+ },
+ {
+  "check": "operating point tn",
+  "passed": true,
+  "recomputed": "1918",
+  "reported": "1918"
+ },
+ {
+  "check": "SL>=3.5 TP",
+  "passed": true,
+  "recomputed": "92",
+  "reported": "92"
+ },
+ {
+  "check": "SL in-house AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.8764155298462467",
+  "reported": "0.8764155298462466"
+ },
+ {
+  "check": "voltage-negative LVH n",
+  "passed": true,
+  "recomputed": "78",
+  "reported": "78"
+ },
+ {
+  "check": "voltage-negative LVH detected",
+  "passed": true,
+  "recomputed": "37",
+  "reported": "37"
+ },
+ {
+  "check": "voltage-negative FP",
+  "passed": true,
+  "recomputed": "36",
+  "reported": "36"
+ },
+ {
+  "check": "cardiologist-written subset n",
+  "passed": true,
+  "recomputed": "2014",
+  "reported": "2014"
+ },
+ {
+  "check": "cardiologist-written subset AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.9561163175303198",
+  "reported": "0.9561163175303198"
+ },
+ {
+  "check": "cardiologist-written SL AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.8740132304299889",
+  "reported": "0.874013230429989"
+ },
+ {
+  "check": "ningbo eligible",
+  "passed": true,
+  "recomputed": "34904",
+  "reported": "34904"
+ },
+ {
+  "check": "ningbo LVH",
+  "passed": true,
+  "recomputed": "632",
+  "reported": "632"
+ },
+ {
+  "check": "ningbo AUC s42 (sklearn)",
+  "passed": true,
+  "recomputed": "0.9746882534659433",
+  "reported": "0.9746882534659433"
+ },
+ {
+  "check": "ningbo AUC s1 (sklearn)",
+  "passed": true,
+  "recomputed": "0.9715950264599511",
+  "reported": "0.9715950264599511"
+ },
+ {
+  "check": "ningbo AUC s2 (sklearn)",
+  "passed": true,
+  "recomputed": "0.9716682031462374",
+  "reported": "0.9716682031462374"
+ },
+ {
+  "check": "ningbo paired n",
+  "passed": true,
+  "recomputed": "34875",
+  "reported": "34875"
+ },
+ {
+  "check": "ningbo SL AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.9474818476570557",
+  "reported": "0.9474818476570557"
+ },
+ {
+  "check": "ningbo CNN sens at threshold",
+  "passed": true,
+  "recomputed": "0.9571428571428572",
+  "reported": "0.9571428571428572"
+ },
+ {
+  "check": "georgia eligible",
+  "passed": true,
+  "recomputed": "10334",
+  "reported": "10334"
+ },
+ {
+  "check": "georgia LVH",
+  "passed": true,
+  "recomputed": "1231",
+  "reported": "1231"
+ },
+ {
+  "check": "georgia AUC s42 (sklearn)",
+  "passed": true,
+  "recomputed": "0.9114442860045693",
+  "reported": "0.9114442860045693"
+ },
+ {
+  "check": "georgia AUC s1 (sklearn)",
+  "passed": true,
+  "recomputed": "0.8929575979138648",
+  "reported": "0.8929575979138648"
+ },
+ {
+  "check": "georgia AUC s2 (sklearn)",
+  "passed": true,
+  "recomputed": "0.9059870193925588",
+  "reported": "0.9059870193925589"
+ },
+ {
+  "check": "georgia paired n",
+  "passed": true,
+  "recomputed": "10334",
+  "reported": "10334"
+ },
+ {
+  "check": "georgia SL AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.7895195815235924",
+  "reported": "0.7895195815235923"
+ },
+ {
+  "check": "georgia CNN sens at threshold",
+  "passed": true,
+  "recomputed": "0.4841592201462226",
+  "reported": "0.4841592201462226"
+ },
+ {
+  "check": "chapman eligible",
+  "passed": true,
+  "recomputed": "10246",
+  "reported": "10246"
+ },
+ {
+  "check": "chapman LVH",
+  "passed": true,
+  "recomputed": "15",
+  "reported": "15"
+ },
+ {
+  "check": "chapman AUC s42 (sklearn)",
+  "passed": true,
+  "recomputed": "0.9337308181018474",
+  "reported": "0.9337308181018473"
+ },
+ {
+  "check": "chapman AUC s1 (sklearn)",
+  "passed": true,
+  "recomputed": "0.9281269344801746",
+  "reported": "0.9281269344801746"
+ },
+ {
+  "check": "chapman AUC s2 (sklearn)",
+  "passed": true,
+  "recomputed": "0.9274883523930539",
+  "reported": "0.9274883523930538"
+ },
+ {
+  "check": "chapman paired n",
+  "passed": true,
+  "recomputed": "10246",
+  "reported": "10246"
+ },
+ {
+  "check": "chapman SL AUC (sklearn)",
+  "passed": true,
+  "recomputed": "0.9404554784478546",
+  "reported": "0.9404554784478546"
+ },
+ {
+  "check": "chapman CNN sens at threshold",
+  "passed": true,
+  "recomputed": "0.8666666666666667",
+  "reported": "0.8666666666666667"
+ },
+ {
+  "check": "locked: raw_mv s42 AUC",
+  "passed": true,
+  "recomputed": "0.9533181338558939",
+  "reported": "0.9533181338558939"
+ },
+ {
+  "check": "locked: DeLong lower",
+  "passed": true,
+  "recomputed": "0.9415290651757464",
+  "reported": "0.9415290651757464"
+ },
+ {
+  "check": "locked: threshold",
+  "passed": true,
+  "recomputed": "0.7660156488418579",
+  "reported": "0.7660156488418579"
+ },
+ {
+  "check": "locked: voltage-negative detected",
+  "passed": true,
+  "recomputed": "37",
+  "reported": "37"
+ },
+ {
+  "check": "locked: cardiologist-written AUC",
+  "passed": true,
+  "recomputed": "0.9561163175303198",
+  "reported": "0.9561163175303198"
+ },
+ {
+  "check": "locked: Sokolow-Lyon, in-house diff",
+  "passed": true,
+  "recomputed": "0.07690260400964732",
+  "reported": "0.07690260400964732"
+ },
+ {
+  "check": "locked: Sokolow-Lyon, in-house Holm P",
+  "passed": true,
+  "recomputed": "1.1360125924477338e-09",
+  "reported": "1.1360125924477338e-09"
+ },
+ {
+  "check": "locked: Cornell voltage, in-house diff",
+  "passed": true,
+  "recomputed": "0.24504682318359972",
+  "reported": "0.24504682318359972"
+ },
+ {
+  "check": "locked: Cornell voltage, in-house Holm P",
+  "passed": true,
+  "recomputed": "1.7242583788476545e-34",
+  "reported": "1.7242583788476545e-34"
+ },
+ {
+  "check": "locked: Sokolow-Lyon, 12SL diff",
+  "passed": true,
+  "recomputed": "0.12990724864335246",
+  "reported": "0.12990724864335246"
+ },
+ {
+  "check": "locked: Sokolow-Lyon, 12SL Holm P",
+  "passed": true,
+  "recomputed": "2.339481208924196e-14",
+  "reported": "2.339481208924196e-14"
+ },
+ {
+  "check": "locked: Cornell voltage, 12SL diff",
+  "passed": true,
+  "recomputed": "0.2514167074917094",
+  "reported": "0.2514167074917094"
+ },
+ {
+  "check": "locked: Cornell voltage, 12SL Holm P",
+  "passed": true,
+  "recomputed": "5.648754791337456e-35",
+  "reported": "5.648754791337456e-35"
+ },
+ {
+  "check": "locked: Cornell product, 12SL diff",
+  "passed": true,
+  "recomputed": "0.2390443642598734",
+  "reported": "0.2390443642598734"
+ },
+ {
+  "check": "locked: Cornell product, 12SL Holm P",
+  "passed": true,
+  "recomputed": "2.1509118761277614e-34",
+  "reported": "2.1509118761277614e-34"
+ },
+ {
+  "check": "locked: Peguero-Lo Presti, 12SL diff",
+  "passed": true,
+  "recomputed": "0.22298481308411222",
+  "reported": "0.22298481308411222"
+ },
+ {
+  "check": "locked: Peguero-Lo Presti, 12SL Holm P",
+  "passed": true,
+  "recomputed": "2.1671741504010372e-34",
+  "reported": "2.1671741504010372e-34"
+ },
+ {
+  "check": "locked: Romhilt-Estes (approx.) points, 12SL diff",
+  "passed": true,
+  "recomputed": "0.18937481157672598",
+  "reported": "0.18937481157672598"
+ },
+ {
+  "check": "locked: Romhilt-Estes (approx.) points, 12SL Holm P",
+  "passed": true,
+  "recomputed": "4.8197363114696866e-26",
+  "reported": "4.8197363114696866e-26"
+ },
+ {
+  "check": "locked: GE 12SL LVH statement diff",
+  "passed": true,
+  "recomputed": "0.1091418261983721",
+  "reported": "0.1091418261983721"
+ },
+ {
+  "check": "locked: GE 12SL LVH statement Holm P",
+  "passed": true,
+  "recomputed": "1.8719785277497205e-14",
+  "reported": "1.8719785277497205e-14"
+ },
+ {
+  "check": "locked: calibration slope",
+  "passed": true,
+  "recomputed": "0.7608980501372085",
+  "reported": "0.7608980501372085"
+ },
+ {
+  "check": "locked: Platt slope",
+  "passed": true,
+  "recomputed": "1.0521322933474868",
+  "reported": "1.0521322933474868"
+ }
+]

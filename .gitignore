@@ -1,0 +1,11 @@
+data/
+cache/
+.train_src/
+__pycache__/
+*.pyc
+weights/*/best_model.pt
+weights/*/pred_val.csv
+weights/*/pred_test.csv
+results/pred_*.csv
+results/predictions_*.csv
+results/voltage_folds910.csv

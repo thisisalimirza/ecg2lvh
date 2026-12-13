@@ -1,0 +1,56 @@
+{
+ "cache_check": {
+  "n_records": 60,
+  "max_abs_diff_mV": 0.0
+ },
+ "repro": {
+  "s42_val": {
+   "n": 2183,
+   "max_abs_prob_diff": 3.5762786865234375e-07,
+   "auc_box": 0.9519609972727054,
+   "auc_saved": 0.9519609972727054,
+   "labels_identical": true,
+   "best_epoch": 19
+  },
+  "s42_test": {
+   "n": 2198,
+   "max_abs_prob_diff": 3.2782554626464844e-07,
+   "auc_box": 0.9533181338558939,
+   "auc_saved": 0.9533181338558939,
+   "labels_identical": true,
+   "best_epoch": 19
+  },
+  "s1_val": {
+   "n": 2183,
+   "max_abs_prob_diff": 3.5762786865234375e-07,
+   "auc_box": 0.9531991407815026,
+   "auc_saved": 0.9531991407815026,
+   "labels_identical": true,
+   "best_epoch": 18
+  },
+  "s1_test": {
+   "n": 2198,
+   "max_abs_prob_diff": 2.384185791015625e-07,
+   "auc_box": 0.9523501092854989,
+   "auc_saved": 0.9523501092854989,
+   "labels_identical": true,
+   "best_epoch": 18
+  },
+  "s2_val": {
+   "n": 2183,
+   "max_abs_prob_diff": 2.980232238769531e-07,
+   "auc_box": 0.952168561291724,
+   "auc_saved": 0.952168561291724,
+   "labels_identical": true,
+   "best_epoch": 20
+  },
+  "s2_test": {
+   "n": 2198,
+   "max_abs_prob_diff": 2.384185791015625e-07,
+   "auc_box": 0.9519238016279771,
+   "auc_saved": 0.9519238016279772,
+   "labels_identical": true,
+   "best_epoch": 20
+  }
+ }
+}

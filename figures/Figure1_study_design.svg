@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="475.776pt" height="290.536547pt" viewBox="0 0 475.776 290.536547" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T18:09:52.641547</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 290.536547 
+L 475.776 290.536547 
+L 475.776 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 163.2384 60.486369 
+L 372.1536 60.486369 
+Q 373.76064 60.486369 373.76064 58.695231 
+L 373.76064 16.155692 
+Q 373.76064 14.364554 372.1536 14.364554 
+L 163.2384 14.364554 
+Q 161.63136 14.364554 161.63136 16.155692 
+L 161.63136 58.695231 
+Q 161.63136 60.486369 163.2384 60.486369 
+z
+" clip-path="url(#p2900abb863)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 70.8336 145.565446 
+L 191.3616 145.565446 
+Q 192.96864 145.565446 192.96864 143.774308 
+L 192.96864 87.801231 
+Q 192.96864 86.010092 191.3616 86.010092 
+L 70.8336 86.010092 
+Q 69.22656 86.010092 69.22656 87.801231 
+L 69.22656 143.774308 
+Q 69.22656 145.565446 70.8336 145.565446 
+z
+" clip-path="url(#p2900abb863)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 207.432 145.565446 
+L 327.96 145.565446 
+Q 329.56704 145.565446 329.56704 143.774308 
+L 329.56704 87.801231 
+Q 329.56704 86.010092 327.96 86.010092 
+L 207.432 86.010092 
+Q 205.82496 86.010092 205.82496 87.801231 
+L 205.82496 143.774308 
+Q 205.82496 145.565446 207.432 145.565446 
+z
+" clip-path="url(#p2900abb863)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 344.0304 145.565446 
+L 464.5584 145.565446 
+Q 466.16544 145.565446 466.16544 143.774308 
+L 466.16544 87.801231 
+Q 466.16544 86.010092 464.5584 86.010092 
+L 344.0304 86.010092 
+Q 342.42336 86.010092 342.42336 87.801231 
+L 342.42336 143.774308 
+Q 342.42336 145.565446 344.0304 145.565446 
+z
+" clip-path="url(#p2900abb863)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 106.992 232.883446 
+L 428.4 232.883446 
+Q 430.00704 232.883446 430.00704 231.092308 
+L 430.00704 166.163538 
+Q 430.00704 164.3724 428.4 164.3724 
+L 106.992 164.3724 
+Q 105.38496 164.3724 105.38496 166.163538 
+L 105.38496 231.092308 
+Q 105.38496 232.883446 106.992 232.883446 
+z
+" clip-path="url(#p2900abb863)" style="fill: #fbefe6; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(188.799516 29.369993)">PTB-XL v1.0.3 (Germany, Schiller devices)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(202.813969 39.494993)">21,799 ECGs from 18,869 patients</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(180.874125 49.619993)">LVH label in 2,132 ECGs (from the ECG report)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(97.539202 107.7323)">Training: folds 1-8</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(83.82885 118.13855)">17,418 ECGs (1,708 LVH)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(103.63178 127.9823)">model weights</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(236.108695 103.396363)">Validation: fold 9</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(226.390922 113.07605)">2,183 ECGs (210 LVH)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(227.109281 122.9198)">checkpoint, threshold</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(226.102641 133.771363)">and Platt recalibration</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(365.992838 103.396363)">Internal test: fold 10</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(362.989322 113.07605)">2,198 ECGs (214 LVH)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(359.261002 122.9198)">CNN and 8 comparators</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(369.83483 133.771363)">on the same ECGs</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 265.724227 61.289657 
+Q 199.394894 73.248574 133.945796 85.048789 
+" style="fill: none; stroke: #1f4e79; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 137.808056 86.181461 
+L 133.945796 85.048789 
+L 137.16929 82.638584 
+" style="fill: none; stroke: #1f4e79; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 267.696 62.933388 
+Q 267.696 73.246507 267.696 82.665199 
+" style="fill: none; stroke: #1f4e79; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 269.496 79.065199 
+L 267.696 82.665199 
+L 265.896 79.065199 
+" style="fill: none; stroke: #1f4e79; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 269.667773 61.289657 
+Q 335.997106 73.248574 401.446204 85.048789 
+" style="fill: none; stroke: #1f4e79; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 398.22271 82.638584 
+L 401.446204 85.048789 
+L 397.583944 86.181461 
+" style="fill: none; stroke: #1f4e79; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(152.507133 185.509954)">External validation: frozen CNN, no retraining or recalibration</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(142.131938 195.634954)">Ningbo (China): 34,904 readable ECGs; 34,875 analysed (630 LVH)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(140.081156 205.759954)">Georgia (USA): 10,334 readable ECGs; 10,334 analysed (1,231 LVH)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(126.728227 215.884954)">Comparator on the same ECGs: in-house Sokolow-Lyon and Cornell voltage</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 402.305953 146.260928 
+Q 335.993051 154.521406 270.567717 162.671322 
+" style="fill: none; stroke: #c55a11; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 274.36261 164.01251 
+L 270.567717 162.671322 
+L 273.917604 160.440121 
+" style="fill: none; stroke: #c55a11; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #444444" x="7.2" y="281.654906" transform="rotate(-0 7.2 281.654906)">Data: PTB-XL v1.0.3 (PhysioNet); PhysioNet ecg-arrhythmia v1.0.0 (Ningbo); PhysioNet/CinC Challenge 2021 v1.0.3 (Georgia).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2900abb863">
+   <rect x="66.816" y="7.2" width="401.76" height="232.848"/>
+  </clipPath>
+ </defs>
+</svg>

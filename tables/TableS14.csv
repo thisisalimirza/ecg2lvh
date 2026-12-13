@@ -1,0 +1,12 @@
+Supplementary Table S14. Standardized-input development model versus the eight conventional methods.
+Comparator,Run 1 (seed 42),Run 2 (seed 1),Run 3 (seed 2)
+"Standardized-input CNN, test AUC (95% CI)",0.892 (0.869–0.914),0.894 (0.872–0.915),0.894 (0.872–0.916)
+"Minus Sokolow-Lyon, in-house (comparator AUC 0.876)",+0.015 (−0.016 to 0.047); Holm P = 0.336,+0.017 (−0.013 to 0.047); Holm P = 0.258,+0.017 (−0.015 to 0.049); Holm P = 0.286
+"Minus Cornell voltage, in-house (comparator AUC 0.708)",+0.184 (0.141–0.226); Holm P = 1.5×10^−16,+0.185 (0.143–0.228); Holm P = 6.2×10^−17,+0.186 (0.142–0.229); Holm P = 3.9×10^−16
+"Minus Sokolow-Lyon, 12SL (comparator AUC 0.823)",+0.068 (0.029–0.108); Holm P = 0.002,+0.070 (0.032–0.109); Holm P = 9.2×10^−4,+0.070 (0.031–0.110); Holm P = 0.002
+"Minus Cornell voltage, 12SL (comparator AUC 0.702)",+0.190 (0.147–0.233); Holm P = 2.4×10^−17,+0.192 (0.149–0.235); Holm P = 1.4×10^−17,+0.192 (0.149–0.235); Holm P = 2.6×10^−17
+"Minus Cornell product, 12SL (comparator AUC 0.714)",+0.178 (0.137–0.219); Holm P = 1.5×10^−16,+0.179 (0.138–0.221); Holm P = 9.6×10^−17,+0.180 (0.138–0.221); Holm P = 1.2×10^−16
+"Minus Peguero-Lo Presti, 12SL (comparator AUC 0.730)",+0.162 (0.121–0.202); Holm P = 2.9×10^−14,+0.163 (0.124–0.203); Holm P = 2.2×10^−15,+0.163 (0.121–0.206); Holm P = 1.2×10^−13
+"Minus Romhilt-Estes points, 12SL (comparator AUC 0.764)",+0.128 (0.091–0.165); Holm P = 8.0×10^−11,+0.130 (0.094–0.166); Holm P = 9.5×10^−12,+0.130 (0.092–0.168); Holm P = 1.2×10^−10
+Minus GE 12SL LVH statement (comparator AUC 0.844),+0.048 (0.013–0.082); Holm P = 0.014,+0.050 (0.015–0.084); Holm P = 0.009,+0.050 (0.014–0.085); Holm P = 0.013
+"Per-lead standardized CNN minus each conventional comparator, PTB-XL test fold, DeLong 95% CIs; Holm adjustment across the eight comparisons within each run. The standardized model's difference from in-house Sokolow-Lyon voltage is not significant in any run, in contrast to the millivolt model (Supplementary Table S3). Among its other seven comparisons the largest Holm-adjusted P is 0.014 (run with seed 42, versus the GE 12SL LVH statement)."

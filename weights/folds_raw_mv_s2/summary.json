@@ -1,0 +1,13 @@
+{
+ "seed": 2,
+ "split": "folds",
+ "norm": "raw_mv",
+ "best_epoch": 20,
+ "val_auc": 0.952168561291724,
+ "test_auc": 0.9519238016279772,
+ "test_ap": 0.7482995536462925,
+ "n_test": 2198,
+ "n_test_pos": 214,
+ "minutes": 36.9,
+ "device": "mps"
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or the model weights, please cite the article and this software."
+title: "LVH-ECG: deep learning on calibrated 12-lead ECG voltage for report-labelled left ventricular hypertrophy (code and models)"
+version: 1.0.0
+date-released: 2026-12-13
+license: MIT
+repository-code: "https://github.com/thisisalimirza/ecg2lvh"
+authors:
+  - family-names: Mirza
+    given-names: Ali
+    affiliation: University of Connecticut School of Medicine
+  - family-names: Akele
+    given-names: Oluwakorede
+  - family-names: Lee
+    given-names: Juyong
+    affiliation: University of Connecticut School of Medicine
+keywords: [electrocardiography, left ventricular hypertrophy, deep learning, PTB-XL, external validation]

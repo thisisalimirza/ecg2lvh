@@ -1,0 +1,13 @@
+Supplementary Table S8. Agreement between in-house and GE 12SL measurement of Sokolow-Lyon and Cornell voltage.
+Measure,Sokolow-Lyon voltage,Cornell voltage
+"ECGs, n","2,198","2,198"
+"Mean difference, in-house minus 12SL, mV (SD)",0.010 (0.452),−0.059 (0.343)
+"95% limits of agreement, mV",−0.876 to 0.895,−0.731 to 0.614
+Lin's concordance correlation coefficient,0.866,0.900
+"Intraclass correlation, ICC(A,1)",0.866,0.900
+Pearson / Spearman correlation,0.868 / 0.849,0.902 / 0.918
+Published cut-off,≥3.5 mV,">2.8 mV in men, >2.0 mV in women"
+"Positive by in-house / 12SL / both, n",129 / 148 / 104,250 / 285 / 221
+"Classification agreement, %",96.9%,95.8%
+Cohen's kappa,0.734,0.802
+"PTB-XL test fold. In-house: algorithm of this study applied to the raw waveforms; 12SL: GE Marquette 12SL measurements released in PTB-XL+. Cornell voltage without sex adjustment, classified at the sex-specific cut-offs. These statistics describe agreement between two automated measurement systems, not accuracy against manual measurement."

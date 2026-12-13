@@ -1,0 +1,14 @@
+Supplementary Table S7. Sensitivity analyses by SCP-ECG likelihood level of the LVH statement.
+Measure,Any likelihood level (primary),Likelihood level 80 or higher,Likelihood level 100
+ECGs analysed; LVH (prevalence),"2,198; 214 (9.7%)","2,096; 112 (5.3%)","2,085; 101 (4.8%)"
+"Indeterminate LVH-labeled ECGs excluded, n",0,102,113
+CNN AUC (95% CI),0.953 (0.942–0.965),0.970 (0.958–0.982),0.973 (0.961–0.985)
+"Sokolow-Lyon, in-house: AUC; CNN minus method (95% CI); Holm P",0.876; 0.077 (0.052–0.102); 1.1×10^−9,0.909; 0.061 (0.030–0.092); 1.0×10^−4,0.918; 0.056 (0.026–0.085); 2.4×10^−4
+"Cornell voltage, in-house: AUC; CNN minus method (95% CI); Holm P",0.708; 0.245 (0.206–0.284); 1.7×10^−34,0.776; 0.194 (0.147–0.241); 2.4×10^−15,0.799; 0.175 (0.127–0.223); 5.4×10^−12
+"Sokolow-Lyon, 12SL: AUC; CNN minus method (95% CI); Holm P",0.823; 0.130 (0.097–0.163); 2.3×10^−14,0.830; 0.140 (0.095–0.185); 5.0×10^−9,0.835; 0.138 (0.091–0.185); 3.4×10^−8
+"Cornell voltage, 12SL: AUC; CNN minus method (95% CI); Holm P",0.702; 0.251 (0.212–0.291); 5.6×10^−35,0.749; 0.220 (0.170–0.271); 6.2×10^−17,0.770; 0.203 (0.151–0.255); 9.9×10^−14
+"Cornell product, 12SL: AUC; CNN minus method (95% CI); Holm P",0.714; 0.239 (0.201–0.277); 2.2×10^−34,0.772; 0.198 (0.150–0.246); 3.4×10^−15,0.789; 0.184 (0.135–0.233); 1.1×10^−12
+"Peguero-Lo Presti, 12SL: AUC; CNN minus method (95% CI); Holm P",0.730; 0.223 (0.188–0.258); 2.2×10^−34,0.776; 0.194 (0.148–0.240); 1.4×10^−15,0.809; 0.164 (0.120–0.208); 1.2×10^−12
+"Romhilt-Estes points, 12SL: AUC; CNN minus method (95% CI); Holm P",0.764; 0.189 (0.155–0.224); 4.8×10^−26,0.853; 0.117 (0.079–0.156); 6.4×10^−9,0.882; 0.091 (0.056–0.127); 1.2×10^−6
+GE 12SL LVH statement: AUC; CNN minus method (95% CI); Holm P,0.844; 0.109 (0.082–0.137); 1.9×10^−14,0.876; 0.093 (0.057–0.129); 7.4×10^−7,0.889; 0.085 (0.048–0.122); 1.4×10^−5
+"PTB-XL test fold, frozen seed-42 model. LVH-positive: LVH statement at or above the SCP-ECG likelihood level shown; LVH-labeled ECGs below that level were excluded as indeterminate, and all other ECGs were negative. DeLong 95% CIs and paired tests (ECG level); Holm adjustment across the eight comparisons within each definition. The primary column uses DeLong intervals; patient-cluster intervals for the primary definition are in Table 2."

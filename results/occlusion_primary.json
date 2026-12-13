@@ -1,0 +1,169 @@
+{
+ "n": 2198,
+ "n_pos": 214,
+ "baseline_auc": 0.9533181338558939,
+ "median_beats": 12.0,
+ "conditions": {
+  "Lead I": {
+   "kind": "single lead",
+   "auc": 0.9455056338558938,
+   "delta_auc": -0.007812500000000111,
+   "mean_dlogit_pos": -0.38136619329452515,
+   "mean_dlogit_neg": -0.2158583551645279
+  },
+  "Lead II": {
+   "kind": "single lead",
+   "auc": 0.9540859586976184,
+   "delta_auc": 0.0007678248417244404,
+   "mean_dlogit_pos": 0.4065985381603241,
+   "mean_dlogit_neg": 0.5596184730529785
+  },
+  "Lead III": {
+   "kind": "single lead",
+   "auc": 0.949168111245101,
+   "delta_auc": -0.004150022610792892,
+   "mean_dlogit_pos": -0.4421110153198242,
+   "mean_dlogit_neg": -0.31726160645484924
+  },
+  "Lead aVR": {
+   "kind": "single lead",
+   "auc": 0.9517306677720831,
+   "delta_auc": -0.0015874660838107735,
+   "mean_dlogit_pos": -0.0003032728855032474,
+   "mean_dlogit_neg": 0.17802457511425018
+  },
+  "Lead aVL": {
+   "kind": "single lead",
+   "auc": 0.9461580494422671,
+   "delta_auc": -0.0071600844136268105,
+   "mean_dlogit_pos": -0.5641765594482422,
+   "mean_dlogit_neg": -0.4188932180404663
+  },
+  "Lead aVF": {
+   "kind": "single lead",
+   "auc": 0.9536243216762135,
+   "delta_auc": 0.00030618782031954783,
+   "mean_dlogit_pos": 0.058012980967760086,
+   "mean_dlogit_neg": 0.08237932622432709
+  },
+  "Lead V1": {
+   "kind": "single lead",
+   "auc": 0.9438216008441364,
+   "delta_auc": -0.009496533011757569,
+   "mean_dlogit_pos": -0.6487389206886292,
+   "mean_dlogit_neg": -0.4980161190032959
+  },
+  "Lead V2": {
+   "kind": "single lead",
+   "auc": 0.9401968081097377,
+   "delta_auc": -0.01312132574615621,
+   "mean_dlogit_pos": -0.49114009737968445,
+   "mean_dlogit_neg": -0.21475015580654144
+  },
+  "Lead V3": {
+   "kind": "single lead",
+   "auc": 0.9527669957793187,
+   "delta_auc": -0.0005511380765752527,
+   "mean_dlogit_pos": 0.033393729478120804,
+   "mean_dlogit_neg": 0.11946000903844833
+  },
+  "Lead V4": {
+   "kind": "single lead",
+   "auc": 0.9490786101899307,
+   "delta_auc": -0.004239523665963252,
+   "mean_dlogit_pos": -0.022014960646629333,
+   "mean_dlogit_neg": -0.0444212332367897
+  },
+  "Lead V5": {
+   "kind": "single lead",
+   "auc": 0.9107014998492613,
+   "delta_auc": -0.042616634006632625,
+   "mean_dlogit_pos": -3.4012739658355713,
+   "mean_dlogit_neg": -1.7940641641616821
+  },
+  "Lead V6": {
+   "kind": "single lead",
+   "auc": 0.9473474713596622,
+   "delta_auc": -0.005970662496231682,
+   "mean_dlogit_pos": -1.8929648399353027,
+   "mean_dlogit_neg": -1.1266021728515625
+  },
+  "Limb leads": {
+   "kind": "lead group",
+   "auc": 0.895919694000603,
+   "delta_auc": -0.05739843985529092,
+   "mean_dlogit_pos": 0.14571765065193176,
+   "mean_dlogit_neg": 1.4686195850372314
+  },
+  "Precordial leads": {
+   "kind": "lead group",
+   "auc": 0.7538132160084413,
+   "delta_auc": -0.1995049178474526,
+   "mean_dlogit_pos": -7.473559856414795,
+   "mean_dlogit_neg": -3.107357978820801
+  },
+  "Lateral (I, aVL, V5, V6)": {
+   "kind": "lead group",
+   "auc": 0.7452505558486585,
+   "delta_auc": -0.2080675780072354,
+   "mean_dlogit_pos": -8.78920841217041,
+   "mean_dlogit_neg": -3.2029812335968018
+  },
+  "Sokolow-Lyon leads (V1, V5, V6)": {
+   "kind": "lead group",
+   "auc": 0.8138590028640338,
+   "delta_auc": -0.13945913099186014,
+   "mean_dlogit_pos": -7.121861457824707,
+   "mean_dlogit_neg": -3.1390817165374756
+  },
+  "Cornell leads (aVL, V3)": {
+   "kind": "lead group",
+   "auc": 0.9494648779017184,
+   "delta_auc": -0.0038532559541755163,
+   "mean_dlogit_pos": -0.5554530620574951,
+   "mean_dlogit_neg": -0.3750019669532776
+  },
+  "P wave (-280 to -80 ms)": {
+   "kind": "segment",
+   "auc": 0.8879776529996986,
+   "delta_auc": -0.06534048085619537,
+   "mean_dlogit_pos": -0.5788426995277405,
+   "mean_dlogit_neg": 0.7544858455657959
+  },
+  "QRS (-60 to +80 ms)": {
+   "kind": "segment",
+   "auc": 0.7945526831474224,
+   "delta_auc": -0.15876545070847148,
+   "mean_dlogit_pos": -7.995492935180664,
+   "mean_dlogit_neg": -2.418233871459961
+  },
+  "ST-T (+80 to +440 ms)": {
+   "kind": "segment",
+   "auc": 0.9422930170334639,
+   "delta_auc": -0.011025116822430014,
+   "mean_dlogit_pos": -0.643159031867981,
+   "mean_dlogit_neg": 0.3756365180015564
+  },
+  "QRS windows only (all else occluded)": {
+   "kind": "segment",
+   "auc": 0.9375282634911065,
+   "delta_auc": -0.015789870364787406,
+   "mean_dlogit_pos": 0.34046173095703125,
+   "mean_dlogit_neg": 1.9992601871490479
+  },
+  "All leads scaled x0.5": {
+   "kind": "amplitude",
+   "auc": 0.896157578384082,
+   "delta_auc": -0.05716055547181187,
+   "mean_dlogit_pos": -6.5201334953308105,
+   "mean_dlogit_neg": -2.769663095474243
+  },
+  "All leads scaled x2": {
+   "kind": "amplitude",
+   "auc": 0.942222358305698,
+   "delta_auc": -0.011095775550195919,
+   "mean_dlogit_pos": 6.420502662658691,
+   "mean_dlogit_neg": 6.16721773147583
+  }
+ }
+}

@@ -1,0 +1,41 @@
+"Supplementary Table S13. External validation: all three cohorts, all three training runs, and sensitivity analyses."
+Measure,Ningbo,Georgia,Chapman-Shaoxing
+"Records available, n","34,905","10,334","10,247"
+"ECGs analysed (readable header and signal), n","34,904","10,334","10,246"
+"LVH ECGs, n (prevalence)",632 (1.8%),"1,231 (11.9%)",15 (0.1%)
+"ECGs shorter than 10 seconds (zero-padded), n",0,52,0
+"ECGs with a flat (zero-variance) lead, n","1,480",9,15
+"ECGs with sampling gain other than 1,000 units per mV, n",0,0,0
+"ECGs with in-house voltage and known sex (paired analysis), n (LVH)","34,875 (630)","10,334 (1,231)","10,246 (15)"
+"CNN AUC, seed 42 (95% CI), all analysed ECGs",0.975 (0.970–0.979),0.911 (0.904–0.919),0.934 (0.875–0.992)
+"CNN AUC, seed 1 (95% CI)",0.972 (0.967–0.976),0.893 (0.885–0.901),0.928 (0.868–0.989)
+"CNN AUC, seed 2 (95% CI)",0.972 (0.967–0.977),0.906 (0.898–0.914),0.927 (0.867–0.988)
+"Average precision, seed 42 (95% CI)",0.483 (0.444–0.525),0.552 (0.522–0.583),0.031 (0.013–0.077)
+"Paired set: CNN AUC, seed 42 (95% CI)",0.975 (0.970–0.979),0.911 (0.904–0.919),0.934 (0.875–0.992)
+Paired set: Sokolow-Lyon AUC (95% CI),0.947 (0.938–0.956),0.790 (0.774–0.805),0.940 (0.916–0.965)
+Paired set: Cornell voltage AUC (95% CI),0.778 (0.758–0.799),0.723 (0.707–0.738),0.734 (0.586–0.881)
+"CNN minus Sokolow-Lyon, seed 42 (95% CI); Holm P",0.027 (0.021–0.034); 1.4×10^−16,0.122 (0.109–0.135); 1.2×10^−76,−0.007 (−0.053 to 0.040); 0.777
+"CNN minus Sokolow-Lyon, seed 1 (95% CI); Holm P",0.024 (0.018–0.031); 2.1×10^−13,0.103 (0.092–0.115); 1.2×10^−66,−0.012 (−0.060 to 0.035); 0.613
+"CNN minus Sokolow-Lyon, seed 2 (95% CI); Holm P",0.024 (0.018–0.031); 6.4×10^−13,0.116 (0.104–0.129); 6.5×10^−74,−0.013 (−0.061 to 0.035); 0.593
+"CNN minus Cornell voltage, seed 42 (95% CI); Holm P",0.197 (0.176–0.217); 8.5×10^−81,0.189 (0.172–0.206); 5.0×10^−105,0.200 (0.080–0.321); 0.002
+CNN sensitivity at PTB-XL threshold (paired set),95.7% (93.8–97.0),48.4% (45.6–51.2),86.7% (62.1–96.3)
+CNN specificity at PTB-XL threshold (paired set),89.0% (88.6–89.3),95.1% (94.7–95.6),87.2% (86.5–87.8)
+Sokolow-Lyon ≥3.5 mV sensitivity,87.5% (84.6–89.8),33.4% (30.8–36.1),80.0% (54.8–93.0)
+Sokolow-Lyon ≥3.5 mV specificity,90.9% (90.6–91.2),98.6% (98.3–98.8),89.7% (89.1–90.3)
+"McNemar P, sensitivity / specificity (CNN vs Sokolow-Lyon)",5.7×10^−11 / 2.2×10^−43,8.8×10^−23 / 1.5×10^−65,>0.99 / 9.2×10^−22
+"Calibration slope / calibration-in-the-large, as trained",0.63 / −6.55,0.46 / −0.92,0.37 / −12.16
+"Calibration slope / calibration-in-the-large, PTB-XL Platt",0.88 / −3.80,0.63 / 0.53,0.51 / −7.95
+Brier score as trained (prevalence-only reference),0.123 (0.018),0.086 (0.105),0.145 (0.001)
+Sensitivity analysis: AUC excluding flat-lead and short records (ECGs; LVH),"0.974 (33,424; 624)","0.912 (10,273; 1,223)","0.934 (10,231; 15)"
+Sensitivity analysis: CNN minus Sokolow-Lyon (95% CI),0.028 (0.022–0.035),0.123 (0.110–0.135),−0.007 (−0.053 to 0.040)
+"Sokolow-Lyon voltage, mV, median (IQR): no LVH",2.19 (1.66–2.79),1.67 (1.22–2.21),2.24 (1.73–2.85)
+"Sokolow-Lyon voltage, mV, median (IQR): LVH",4.49 (3.85–5.42),2.99 (1.94–3.69),4.18 (3.53–4.84)
+Mean predicted probability: LVH / no LVH,0.96 / 0.17,0.62 / 0.09,0.89 / 0.20
+"Label sensitivity: ECGs coded left ventricular high voltage (SNOMED 55827005), n (of which also LVH-coded)","4,106 (2)",0 (0),"1,295 (0)"
+"Label sensitivity: ECGs coded ventricular hypertrophy (SNOMED 266249003) without the LVH code, n",0,33,0
+"Label sensitivity: high-voltage-coded ECGs without the LVH code flagged by the CNN, n of n (%)","2,557 of 4,104 (62.3%)",—,"798 of 1,295 (61.6%)"
+Label sensitivity: share of the CNN false positives that carry the high-voltage code,"67.6% of 3,780",—,"60.8% of 1,313"
+Label sensitivity: ECGs with the secondary code excluded; CNN vs Sokolow-Lyon AUC,0.990 vs 0.973; difference 0.018 (0.011–0.024); P 4.4×10^−8,0.912 vs 0.789; difference 0.122 (0.109–0.135); P 6.2×10^−77,0.957 vs 0.976; difference −0.019 (−0.061 to 0.023); P 0.386
+Label sensitivity: high-voltage-coded ECGs counted as LVH; CNN vs Sokolow-Lyon AUC,0.952 vs 0.944; difference 0.007 (0.004–0.011); P 1.3×10^−6,—,0.933 vs 0.932; difference 0.001 (−0.005 to 0.006); P 0.814
+CNN AUC in men / women (Ningbo),0.968 (0.961–0.976) / 0.983 (0.979–0.987),,
+"Frozen seed-42 model and PTB-XL validation threshold; no retraining or local recalibration. Georgia: 10,334 of 10,344 listed records were retrievable; the remaining 10 record files returned HTTP 404 from the PhysioNet server. The Chapman-Shaoxing cohort has too few LVH ECGs for precise comparison and is reported only here. In the label-sensitivity rows, ECGs carrying a related code without the LVH code were excluded (left ventricular high voltage in Ningbo and Chapman-Shaoxing; ventricular hypertrophy in Georgia) or, where applicable, counted as LVH; P values are unadjusted DeLong tests of the seed-42 model against Sokolow-Lyon voltage. Holm adjustment over the two comparisons (Sokolow-Lyon and Cornell voltage) within each cohort and seed."
