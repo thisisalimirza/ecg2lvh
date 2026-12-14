@@ -180,7 +180,6 @@ def s10(v, S, fx=_id):
       ['CNN specificity at PTB-XL threshold (paired set)'] + R(lambda b: pct_cell(v, b + ['op_model_paired'], 'spec')),
       ['Sokolow-Lyon \u22653.5 mV sensitivity'] + R(lambda b: pct_cell(v, b + ['op_SL'], 'sens')),
       ['Sokolow-Lyon \u22653.5 mV specificity'] + R(lambda b: pct_cell(v, b + ['op_SL'], 'spec')),
-      ['Exact McNemar P, sensitivity / specificity (CNN vs Sokolow-Lyon; unadjusted)'] + R(lambda b: f"{v(b + ['mcnemar_sens_p'], 'pv')} / {v(b + ['mcnemar_spec_p'], 'pv')}"),
       ['Calibration slope / calibration-in-the-large, as trained'] + R(lambda b: f"{v(b + ['cal_raw', 'slope'], 'd2')} / {v(b + ['cal_raw', 'citl'], 'd2')}"),
       ['Calibration slope / calibration-in-the-large, PTB-XL Platt'] + R(lambda b: f"{v(b + ['cal_platt', 'slope'], 'd2')} / {v(b + ['cal_platt', 'citl'], 'd2')}"),
       ['Brier score as trained (prevalence-only reference)'] + R(lambda b: f"{v(b + ['cal_raw', 'brier'], 'd3')} ({v(b + ['cal_raw', 'brier_null'], 'd3')})"),
@@ -210,7 +209,7 @@ def s10(v, S, fx=_id):
     ng = ['external', 'ningbo', 'by_sex']
     rows.append(['CNN AUC in men / women (Ningbo)', f"{auc_cell(v, ng + ['Male', 'model'])} / {auc_cell(v, ng + ['Female', 'model'])}", '', ''])
     note = ("Frozen seed-42 model and PTB-XL validation threshold; no retraining or local recalibration. Eligibility, applied by the analysis code to every released record: a readable header and signal, 500 Hz sampling, 12 leads in standard order and at least 1 second of signal. "
-            "AUC 95% CIs and comparisons by DeLong's method; proportions with Wilson 95% CIs; exact McNemar P values (unadjusted) for paired sensitivity and specificity. The external releases contain no patient identifiers, so ECGs are treated as independent. "
+            "AUC 95% CIs and comparisons by DeLong's method; proportions with Wilson 95% CIs. The external releases contain no patient identifiers, so ECGs are treated as independent. "
             'The Chapman-Shaoxing cohort has too few LVH ECGs for precise comparison and is reported only here. In the label-sensitivity rows, ECGs carrying a related code without the LVH code were excluded (left ventricular high voltage in Ningbo and Chapman-Shaoxing; ventricular hypertrophy in Georgia) or, where applicable, counted as LVH; P values are unadjusted DeLong tests of the seed-42 model against Sokolow-Lyon voltage. Holm adjustment over the two comparisons (Sokolow-Lyon and Cornell voltage) within each cohort and seed.')
     return 'Supplementary Table S13. External validation: all three cohorts, all three training runs, and sensitivity analyses.', h, rows, note
 
