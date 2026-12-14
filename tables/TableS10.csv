@@ -1,6 +1,6 @@
 "Supplementary Table S10. Training runs, run-to-run agreement and the combined model."
 Training run,Test AUC (95% CI),Average precision,Validation AUC,Best epoch,"Threshold (max F1, validation)",Sensitivity,Specificity
-Seed 42,0.953 (0.942–0.965),0.746,0.952,19,0.766,68.7% (62.2–74.5),96.7% (95.8–97.4)
-Seed 1,0.952 (0.940–0.964),0.743,0.953,18,0.646,74.8% (68.5–80.1),94.3% (93.1–95.2)
-Seed 2,0.952 (0.940–0.964),0.748,0.952,20,0.197,75.2% (69.0–80.5),94.7% (93.6–95.6)
-"Three runs with different random seeds and otherwise identical settings. Mean AUC 0.953 (SD 0.001). Paired AUC differences (DeLong): seed 42 minus seed 1 0.001 (−0.004 to 0.006); P = 0.709; seed 42 minus seed 2 0.001 (−0.003 to 0.005); P = 0.496; seed 1 minus seed 2 0.000 (−0.005 to 0.006); P = 0.876. Spearman correlation of predicted probabilities: 0.964 (seeds 42 and 1), 0.970 (42 and 2), 0.967 (1 and 2). Adding in-house Sokolow-Lyon voltage to the CNN logit in a logistic model changed the AUC by 0.001 (−0.002 to 0.004; P = 0.491). Each run chooses its own threshold on the validation fold."
+Seed 42,0.953 (0.941–0.965),0.746,0.952,19,0.766,68.7% (62.0–75.0),96.7% (95.8–97.5)
+Seed 1,0.952 (0.940–0.964),0.743,0.953,18,0.646,74.8% (68.5–80.8),94.3% (93.2–95.3)
+Seed 2,0.952 (0.939–0.964),0.748,0.952,20,0.197,75.2% (69.3–81.1),94.7% (93.6–95.7)
+"PTB-XL test fold. Three runs with different random seeds and otherwise identical settings; the seed-42 run is the reported model. Patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals). Paired AUC differences: seed 42 minus seed 1 0.001 (−0.005 to 0.006); P = 0.716; seed 42 minus seed 2 0.001 (−0.003 to 0.006); P = 0.521; seed 1 minus seed 2 0.000 (−0.005 to 0.006); P = 0.874. Spearman correlation of predicted probabilities: 0.964 (seeds 42 and 1), 0.970 (42 and 2), 0.967 (1 and 2). Adding in-house Sokolow-Lyon voltage to the CNN logit in a logistic model changed the AUC by 0.001 (−0.002 to 0.004; P = 0.498). Each run chooses its own threshold on the validation fold."

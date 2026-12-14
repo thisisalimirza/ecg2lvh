@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-13T18:09:52.641547</dc:date>
+    <dc:date>2026-12-13T19:28:27.760991</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 161.63136 14.364554 161.63136 16.155692
 L 161.63136 58.695231 
 Q 161.63136 60.486369 163.2384 60.486369 
 z
-" clip-path="url(#p2900abb863)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p038cf20822)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 70.8336 145.565446 
@@ -53,7 +53,7 @@ Q 69.22656 86.010092 69.22656 87.801231
 L 69.22656 143.774308 
 Q 69.22656 145.565446 70.8336 145.565446 
 z
-" clip-path="url(#p2900abb863)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p038cf20822)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 207.432 145.565446 
@@ -66,7 +66,7 @@ Q 205.82496 86.010092 205.82496 87.801231
 L 205.82496 143.774308 
 Q 205.82496 145.565446 207.432 145.565446 
 z
-" clip-path="url(#p2900abb863)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p038cf20822)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 344.0304 145.565446 
@@ -79,7 +79,7 @@ Q 342.42336 86.010092 342.42336 87.801231
 L 342.42336 143.774308 
 Q 342.42336 145.565446 344.0304 145.565446 
 z
-" clip-path="url(#p2900abb863)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p038cf20822)" style="fill: #eef3f8; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 106.992 232.883446 
@@ -92,7 +92,7 @@ Q 105.38496 164.3724 105.38496 166.163538
 L 105.38496 231.092308 
 Q 105.38496 232.883446 106.992 232.883446 
 z
-" clip-path="url(#p2900abb863)" style="fill: #fbefe6; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p038cf20822)" style="fill: #fbefe6; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(188.799516 29.369993)">PTB-XL v1.0.3 (Germany, Schiller devices)</text>
@@ -146,7 +146,7 @@ L 397.583944 86.181461
    <g id="text_5">
     <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(152.507133 185.509954)">External validation: frozen CNN, no retraining or recalibration</text>
     <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(142.131938 195.634954)">Ningbo (China): 34,904 readable ECGs; 34,875 analysed (630 LVH)</text>
-    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(140.081156 205.759954)">Georgia (USA): 10,334 readable ECGs; 10,334 analysed (1,231 LVH)</text>
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(140.081156 205.759954)">Georgia (USA): 10,344 readable ECGs; 10,344 analysed (1,232 LVH)</text>
     <text style="font-size: 7.5px; font-family: 'DejaVu Sans'" transform="translate(126.728227 215.884954)">Comparator on the same ECGs: in-house Sokolow-Lyon and Cornell voltage</text>
    </g>
    <g id="patch_10">
@@ -164,7 +164,7 @@ L 273.917604 160.440121
   </g>
  </g>
  <defs>
-  <clipPath id="p2900abb863">
+  <clipPath id="p038cf20822">
    <rect x="66.816" y="7.2" width="401.76" height="232.848"/>
   </clipPath>
  </defs>

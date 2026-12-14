@@ -314,50 +314,50 @@
  {
   "check": "georgia eligible",
   "passed": true,
-  "recomputed": "10334",
-  "reported": "10334"
+  "recomputed": "10344",
+  "reported": "10344"
  },
  {
   "check": "georgia LVH",
   "passed": true,
-  "recomputed": "1231",
-  "reported": "1231"
+  "recomputed": "1232",
+  "reported": "1232"
  },
  {
   "check": "georgia AUC s42 (sklearn)",
   "passed": true,
-  "recomputed": "0.9114442860045693",
-  "reported": "0.9114442860045693"
+  "recomputed": "0.9111394600241727",
+  "reported": "0.9111394600241725"
  },
  {
   "check": "georgia AUC s1 (sklearn)",
   "passed": true,
-  "recomputed": "0.8929575979138648",
-  "reported": "0.8929575979138648"
+  "recomputed": "0.892711142292738",
+  "reported": "0.892711142292738"
  },
  {
   "check": "georgia AUC s2 (sklearn)",
   "passed": true,
-  "recomputed": "0.9059870193925588",
-  "reported": "0.9059870193925589"
+  "recomputed": "0.9056847934221178",
+  "reported": "0.9056847934221178"
  },
  {
   "check": "georgia paired n",
   "passed": true,
-  "recomputed": "10334",
-  "reported": "10334"
+  "recomputed": "10344",
+  "reported": "10344"
  },
  {
   "check": "georgia SL AUC (sklearn)",
   "passed": true,
-  "recomputed": "0.7895195815235924",
-  "reported": "0.7895195815235923"
+  "recomputed": "0.7891357229798297",
+  "reported": "0.7891357229798297"
  },
  {
   "check": "georgia CNN sens at threshold",
   "passed": true,
-  "recomputed": "0.4841592201462226",
-  "reported": "0.4841592201462226"
+  "recomputed": "0.4837662337662338",
+  "reported": "0.4837662337662338"
  },
  {
   "check": "chapman eligible",

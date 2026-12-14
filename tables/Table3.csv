@@ -1,24 +1,24 @@
 Table 3. External validation in the Ningbo and Georgia cohorts.
 Measure,Ningbo,Georgia
-"ECGs analysed (LVH, prevalence)","34,875 (630, 1.8%)","10,334 (1,231, 11.9%)"
-CNN AUC (95% CI),0.975 (0.970–0.979),0.911 (0.904–0.919)
-Sokolow-Lyon AUC (95% CI),0.947 (0.938–0.956),0.790 (0.774–0.805)
-Cornell voltage AUC (95% CI),0.778 (0.758–0.799),0.723 (0.707–0.738)
-CNN minus Sokolow-Lyon (95% CI); Holm P,0.027 (0.021–0.034); P=1.4×10^−16,0.122 (0.109–0.135); P=1.2×10^−76
-CNN minus Cornell voltage (95% CI); Holm P,0.197 (0.176–0.217); P=8.5×10^−81,0.189 (0.172–0.206); P=5.0×10^−105
+"ECGs analysed (LVH, prevalence)","34,875 (630, 1.8%)","10,344 (1,232, 11.9%)"
+CNN AUC (95% CI),0.975 (0.970–0.979),0.911 (0.904–0.918)
+Sokolow-Lyon AUC (95% CI),0.947 (0.938–0.956),0.789 (0.774–0.805)
+Cornell voltage AUC (95% CI),0.778 (0.758–0.799),0.723 (0.707–0.739)
+CNN minus Sokolow-Lyon (95% CI); Holm P,0.027 (0.021–0.034); P=1.4×10^−16,0.122 (0.109–0.135); P=8.9×10^−77
+CNN minus Cornell voltage (95% CI); Holm P,0.197 (0.176–0.217); P=8.5×10^−81,0.189 (0.172–0.206); P=1.1×10^−104
 CNN sensitivity at PTB-XL threshold,95.7% (93.8–97.0),48.4% (45.6–51.2)
-CNN specificity at PTB-XL threshold,89.0% (88.6–89.3),95.1% (94.7–95.6)
-Sokolow-Lyon ≥3.5 mV sensitivity,87.5% (84.6–89.8),33.4% (30.8–36.1)
+CNN specificity at PTB-XL threshold,89.0% (88.6–89.3),95.1% (94.6–95.5)
+Sokolow-Lyon ≥3.5 mV sensitivity,87.5% (84.6–89.8),33.4% (30.8–36.0)
 Sokolow-Lyon ≥3.5 mV specificity,90.9% (90.6–91.2),98.6% (98.3–98.8)
-CNN positive predictive value,13.8% (12.8–14.8),57.4% (54.4–60.4)
-CNN negative predictive value,99.91% (99.87–99.94),93.17% (92.64–93.66)
-Sokolow-Lyon ≥3.5 mV positive predictive value,15.1% (13.9–16.3),76.4% (72.6–79.8)
-"CNN false positives per 1,000 ECGs (all ECGs)",108.4,42.8
-"CNN false positives per 1,000 ECGs without LVH",110.4,48.6
-"Sokolow-Lyon false positives per 1,000 ECGs (all ECGs)",89.1,12.3
+CNN positive predictive value,13.8% (12.8–14.8),57.2% (54.2–60.2)
+CNN negative predictive value,99.91% (99.87–99.94),93.16% (92.63–93.66)
+Sokolow-Lyon ≥3.5 mV positive predictive value,15.1% (13.9–16.3),76.3% (72.5–79.7)
+"CNN false positives per 1,000 ECGs (all ECGs)",108.4,43.1
+"CNN false positives per 1,000 ECGs without LVH",110.4,48.9
+"Sokolow-Lyon false positives per 1,000 ECGs (all ECGs)",89.1,12.4
 "Sokolow-Lyon false positives per 1,000 ECGs without LVH",90.7,14.0
 "CNN minus Sokolow-Lyon, high-voltage-coded ECGs excluded (95% CI)",0.018 (0.011–0.024),Not applicable
 "CNN minus Sokolow-Lyon, high-voltage-coded ECGs counted as LVH (95% CI)",0.007 (0.004–0.011),Not applicable
 "Calibration slope, as trained",0.63,0.46
 "Calibration-in-the-large, as trained",−6.55,−0.92
-"Frozen seed-42 model and PTB-XL validation threshold, with no local recalibration. Analyses use ECGs with both a CNN output and a valid in-house voltage measurement and known sex. AUC comparisons by DeLong, Holm-adjusted over the two comparisons within each cohort; proportions with Wilson 95% CIs. Patient identifiers are not available, so ECGs are treated as independent. False positives are given per 1,000 analysed ECGs and per 1,000 analysed ECGs without LVH. High-voltage-coded ECGs: Ningbo ECGs carrying SNOMED CT 55827005 (left ventricular high voltage) without the LVH code (4,104); Georgia uses no such code. Calibration was assessed on all readable records (34,904 in Ningbo; 10,334 in Georgia)."
+"Frozen seed-42 model and PTB-XL validation threshold, with no local recalibration. Analyses use ECGs with both a CNN output and a valid in-house voltage measurement and known sex. AUC 95% CIs and comparisons by DeLong's method, Holm-adjusted over the two comparisons within each cohort; proportions with Wilson 95% CIs. The external releases contain no patient identifiers, so ECGs are treated as independent. False positives are given per 1,000 analysed ECGs and per 1,000 analysed ECGs without LVH. High-voltage-coded ECGs: Ningbo ECGs carrying SNOMED CT 55827005 (left ventricular high voltage) without the LVH code (4,104); Georgia uses no such code. Calibration was assessed on all readable records (34,904 in Ningbo; 10,344 in Georgia)."

@@ -25,7 +25,7 @@ O['selection'] = sel
 lik = db.loc[ids, 'lvh_lik'].values
 O['lik_counts'] = {str(int(k)): int(v) for k, v in pd.Series(lik[y == 1]).value_counts().items()}
 def lab_set(yy, mask):
-    o = dict(n=int(mask.sum()), n_pos=int(yy[mask].sum()), model=auc_ci(yy[mask], p[mask]), criteria=compare(p, yy, crit, mask))
+    o = dict(n=int(mask.sum()), n_pos=int(yy[mask].sum()), model=CB.auc_ci(yy, p, mask), criteria=compare(p, yy, crit, mask))
     o['prev'] = float(yy[mask].mean()); o['n_excluded'] = int((~mask).sum())
     o['max_p_holm'] = float(max(v['p_holm'] for v in o['criteria'].values()))
     o['min_diff'] = float(min(v['diff'] for v in o['criteria'].values()))
@@ -52,7 +52,7 @@ cl = dict(B=B, seed=20261213, n_patients=int(len(up)), n_ecgs=int(len(y)), max_e
           patients_multi=int(sum(len(m_) > 1 for m_ in members)), lvh_patients=int(len(np.unique(pid[y == 1]))))
 _c = pc(np.array(boot['m42'])[:, -1]); cl['model'] = dict(auc=float(fauc(y, p)), lo=_c[0], hi=_c[1], se=float(np.std(np.array(boot['m42'])[:, -1], ddof=1)))
 cl['models'] = {f's{sd}': dict(zip(['auc', 'lo', 'hi'], [float(fauc(y, seeds[sd]))] + pc(np.array(boot[f'm{sd}'])[:, -1]))) for sd in seeds}
-cl['model_delong_ci'] = [S5['runs'][PRIMARY]['lo'], S5['runs'][PRIMARY]['hi']]
+cl['model_delong_ci'] = [S5['runs'][PRIMARY]['delong']['lo'], S5['runs'][PRIMARY]['delong']['hi']]   # ECG-level reference
 cl['criteria'] = {}
 for sd in seeds:
     M = np.array(boot[f'm{sd}']); res = {}
@@ -67,7 +67,7 @@ BO = np.array(bop); o0 = S5['op_model']
 cl['op'] = {}
 for j, k in enumerate(['sens', 'spec', 'ppv', 'npv']): cl['op'][k] = float(o0[k]); cl['op'][k + '_ci'] = pc(BO[:, j])
 cl['width_ratio_auc'] = float((cl['model']['hi'] - cl['model']['lo']) / (cl['model_delong_ci'][1] - cl['model_delong_ci'][0]))
-cl['width_ratio_sl'] = float((cl['criteria']['s42']['Sokolow-Lyon, in-house']['hi'] - cl['criteria']['s42']['Sokolow-Lyon, in-house']['lo']) / (S5['criteria']['s42']['Sokolow-Lyon, in-house']['hi'] - S5['criteria']['s42']['Sokolow-Lyon, in-house']['lo']))
+cl['width_ratio_sl'] = float((cl['criteria']['s42']['Sokolow-Lyon, in-house']['hi'] - cl['criteria']['s42']['Sokolow-Lyon, in-house']['lo']) / (S5['criteria_delong']['s42']['Sokolow-Lyon, in-house']['hi'] - S5['criteria_delong']['s42']['Sokolow-Lyon, in-house']['lo']))
 O['cluster'] = cl
 # one ECG per patient
 dates = pd.to_datetime(db.loc[ids, 'recording_date']).values
@@ -75,7 +75,7 @@ first = np.zeros(len(y), bool); rnd = np.zeros(len(y), bool); r2 = np.random.def
 for m_ in members:
     first[m_[np.argmin(dates[m_])]] = True; rnd[r2.choice(m_)] = True
 def one(mask):
-    o = dict(n=int(mask.sum()), n_pos=int(y[mask].sum()), model=auc_ci(y[mask], p[mask]), criteria=compare(p, y, crit, mask), op=op(p[mask] >= THR, y[mask]))
+    o = dict(n=int(mask.sum()), n_pos=int(y[mask].sum()), model=auc_ci(y[mask], p[mask]), criteria=compare(p, y, crit, mask, method='delong'), op=op(p[mask] >= THR, y[mask]))   # one ECG per patient: independent observations, DeLong and Wilson
     o['max_p_holm'] = float(max(v['p_holm'] for v in o['criteria'].values())); return o
 O['one_per_patient'] = dict(random=one(rnd), first=one(first))
 # ---------------- (4) Ningbo: records coded both high voltage and LVH ----------------
@@ -86,7 +86,7 @@ D = pd.read_csv(os.path.join(RES, 'pred_external_ningbo.csv'), low_memory=False)
 E = D[(D.status == 'ok') & D.sex.isin(['Male', 'Female']) & D.SL.notna()]
 hd = {os.path.basename(h)[:-4]: h for h in glob.glob(os.path.join(NINGBO_DIR, '*', '*', 'JS*.hea'))}
 both = [r for r in E.record if {'55827005', SNOMED_LVH} <= dx_of(hd[r])]
-O['ningbo_lvhv_and_lvh'] = dict(records=both, n=len(both))
+O['ningbo_lvhv_and_lvh'] = dict(n=len(both))   # counts only; record identifiers are not written
 _e = json.load(open(os.path.join(RES, 'external_label_sensitivity.json')))['ningbo']
 O['ningbo_lvhv_and_lvh'].update(n_lvhv_total=_e['n_lvhv'], n_lvhv_only=_e['flag_lvhv']['n'])
 assert _e['n_lvhv'] - len(both) == _e['flag_lvhv']['n'] == _e['n'] - _e['excl_lvhv']['n']
@@ -114,6 +114,7 @@ def util(yy, prob, slpos):
 O['utility'] = {}; O['dca'] = {}
 slin = crit['Sokolow-Lyon, in-house'][0]
 O['utility']['ptbxl'] = util(y, p, slin >= 3.5)
+O['utility']['ptbxl'].update(model=strip(CB.op(p >= THR, y)), sl=strip(CB.op(slin >= 3.5, y)))   # test fold: patient-cluster CIs
 O['dca']['ptbxl'] = curves(y, platt_(p), slin >= 3.5)
 for c in ['ningbo', 'georgia']:
     D = pd.read_csv(os.path.join(RES, f'pred_external_{c}.csv'), low_memory=False)

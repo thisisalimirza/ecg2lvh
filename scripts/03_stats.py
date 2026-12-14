@@ -1,11 +1,14 @@
 """Step 3. All statistics for the manuscript and supplement -> results/stats_v5.json.
 Inputs: saved predictions of every run (pred_val.csv / pred_test.csv), results/voltage_folds910.csv (step 1b),
 PTB-XL+ GE 12SL features and statements, results/pred_external_*.csv (step 2), results/occlusion_primary.json (step 1).
-Conventions: two-sided alpha 0.05; AUC CIs by DeLong; proportions by Wilson; Holm within each prespecified family."""
+Conventions: two-sided alpha 0.05; Holm within each family. PTB-XL test fold: patient-cluster bootstrap (src/cluster.py) for every
+interval and test, because some patients contributed more than one ECG. External cohorts (no patient identifiers): DeLong for AUCs,
+Wilson for proportions, exact McNemar for paired classifications."""
 import sys, os, json, ast
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 from common import *
 from stats_utils import *
+from cluster import ClusterBoot
 from sklearn.metrics import roc_auc_score, average_precision_score, roc_curve, precision_recall_curve
 R = {}
 db = ptbxl_meta(); db['lvh_lik'] = db.scp_codes.apply(lambda d: d.get('LVH', np.nan))
@@ -34,10 +37,12 @@ def load(run):
 runs = ['folds_raw_mv_s42', 'folds_raw_mv_s1', 'folds_raw_mv_s2', 'folds_zlead_s42', 'folds_zlead_s1', 'folds_zlead_s2', 'folds_global_s42', 'folds_zlead_amp_s42']
 P = {r: load(r) for r in runs}
 ids = P[PRIMARY][0].index; y = db.loc[ids, 'lvh'].values; vids = P[PRIMARY][1].index; yv = db.loc[vids, 'lvh'].values
+CB = ClusterBoot(db.loc[ids, 'patient_id'].values)   # shared patient-cluster resamples for every test-fold interval and test
+strip = lambda o: {k: v for k, v in o.items() if not k.startswith('_')}
 R['runs'] = {}
 for r in runs:
     T, V = P[r]; s = json.load(open(os.path.join(RUNS, r, 'summary.json')))
-    R['runs'][r] = dict(**auc_ci(y, T.prob.values), ap=ap_boot(y, T.prob.values), val_auc=float(roc_auc_score(yv, V.prob.values)),
+    R['runs'][r] = dict(**CB.auc_ci(y, T.prob.values), delong=auc_ci(y, T.prob.values), ap=ap_boot(y, T.prob.values, idx=CB.idx), val_auc=float(roc_auc_score(yv, V.prob.values)),
                         best_epoch=s['best_epoch'], minutes=s['minutes'], summary_test_auc=s['test_auc'])
 for arm in ['raw_mv', 'zlead']:
     a = [R['runs'][f'folds_{arm}_s{sd}']['auc'] for sd in (42, 1, 2)]; aps = [R['runs'][f'folds_{arm}_s{sd}']['ap']['ap'] for sd in (42, 1, 2)]
@@ -47,7 +52,7 @@ p = P[PRIMARY][0].prob.values; pv = P[PRIMARY][1].prob.values
 pr = {sd: P[f'folds_raw_mv_s{sd}'][0].prob.values for sd in (42, 1, 2)}
 R['seed_agreement'] = dict(spearman_42_1=float(pd.Series(pr[42]).corr(pd.Series(pr[1]), method='spearman')),
     spearman_42_2=float(pd.Series(pr[42]).corr(pd.Series(pr[2]), method='spearman')), spearman_1_2=float(pd.Series(pr[1]).corr(pd.Series(pr[2]), method='spearman')))
-R['seed_pairwise_delong'] = {f'{a}_vs_{b}': delong_test(y, pr[a], pr[b]) for a, b in [(42, 1), (42, 2), (1, 2)]}
+R['seed_pairwise'] = {f'{a}_vs_{b}': CB.test(y, pr[a], pr[b]) for a, b in [(42, 1), (42, 2), (1, 2)]}
 # ---------------- comparators (8; Holm over 8) ----------------
 F = pd.read_csv(os.path.join(PTBXL_PLUS, '12sl_features.csv')).set_index('ecg_id')
 VOL = pd.read_csv(os.path.join(RES, 'voltage_folds910.csv')).set_index('ecg_id')
@@ -74,11 +79,13 @@ crit, RE = comparators(ids)
 critv, REv = comparators(vids)
 R['n_missing'] = dict(ptbxlplus_test=int((~ids.isin(F.index)).sum()), inhouse_failed_test=int((VOL.loc[ids].ok != 1).sum()),
                       inhouse_failed_val=int((VOL.loc[vids].ok != 1).sum()))
-def compare(model_p, yy=y, cr=crit, mask=None):
+def compare(model_p, yy=y, cr=crit, mask=None, method='cluster'):
     out = {}
     for k, (sc, pos) in cr.items():
         ok = ~np.isnan(sc) if mask is None else (~np.isnan(sc)) & mask
-        out[k] = dict(**delong_test(yy[ok], model_p[ok], sc[ok]), crit_auc=auc_ci(yy[ok], sc[ok]),
+        if method == 'cluster': t_, ca = CB.test(yy, model_p, sc, ok), CB.auc_ci(yy, sc, ok)
+        else: t_, ca = delong_test(yy[ok], model_p[ok], sc[ok]), auc_ci(yy[ok], sc[ok])
+        out[k] = dict(**t_, crit_auc=ca,
                       sens=float((pos[ok] & (yy[ok] == 1)).sum() / (yy[ok] == 1).sum()), spec=float((~pos[ok] & (yy[ok] == 0)).sum() / (yy[ok] == 0).sum()),
                       sens_k=int((pos[ok] & (yy[ok] == 1)).sum()), n_pos_ok=int((yy[ok] == 1).sum()), spec_k=int((~pos[ok] & (yy[ok] == 0)).sum()), n_neg_ok=int((yy[ok] == 0).sum()))
     for k, a in zip(out, holm([out[k]['p'] for k in out])): out[k]['p_holm'] = float(a)
@@ -86,59 +93,70 @@ def compare(model_p, yy=y, cr=crit, mask=None):
 R['criteria'] = {f's{sd}': compare(pr[sd]) for sd in (42, 1, 2)}
 R['criteria_max_p_holm'] = float(max(v['p_holm'] for sd in R['criteria'] for v in R['criteria'][sd].values()))
 R['criteria_zlead'] = {f's{sd}': compare(P[f'folds_zlead_s{sd}'][0].prob.values) for sd in (42, 1, 2)}
+# ECG-level DeLong reference (not reported as primary; quantifies the effect of clustering)
+R['criteria_delong'] = {f's{sd}': compare(pr[sd], method='delong') for sd in (42, 1, 2)}
+R['criteria_delong_max_p_holm'] = float(max(v['p_holm'] for sd in R['criteria_delong'] for v in R['criteria_delong'][sd].values()))
 R['RE_ge4'] = dict(sens=float(((RE >= 4) & (y == 1)).sum() / (y == 1).sum()), spec=float(((RE < 4) & (y == 0)).sum() / (y == 0).sum()),
                    sens_k=int(((RE >= 4) & (y == 1)).sum()), spec_k=int(((RE < 4) & (y == 0)).sum()))
 # ---------------- operating point (validation F1-max threshold) ----------------
 thr, f1v = f1_threshold(yv, pv); mp = p >= thr
 R['threshold'] = dict(value=thr, val_f1=f1v, eval_json=json.load(open(os.path.join(RUNS, PRIMARY, 'eval.json')))['model_thr_valF1'])
-R['op_model'] = op(mp, y)
+R['op_model'] = strip(CB.op(mp, y))
 R['op_model_val'] = op(pv >= thr, yv)
 R['op_criteria'] = {}
 Lm = y == 1; Nm = y == 0
 for k, (sc, pos) in crit.items():
-    ok = ~np.isnan(sc); o = op(pos[ok], y[ok])
-    o['mcnemar_sens_p'] = mcnemar_exact(int((mp & ~pos & Lm & ok).sum()), int((~mp & pos & Lm & ok).sum()))
-    o['mcnemar_spec_p'] = mcnemar_exact(int((~mp & pos & Nm & ok).sum()), int((mp & ~pos & Nm & ok).sum()))
+    ok = ~np.isnan(sc); o = strip(CB.op(pos, y, ok))
+    # paired differences, CNN minus comparator, on the same ECGs (patient-cluster bootstrap CI and Wald P)
+    o['sens_diff'] = CB.paired_rate_diff(mp, pos, y, 1, ok); o['spec_diff'] = CB.paired_rate_diff(~mp, ~pos, y, 0, ok)
+    # ECG-level exact McNemar, kept for reference only
+    o['ecg_level_mcnemar'] = dict(sens_p=mcnemar_exact(int((mp & ~pos & Lm & ok).sum()), int((~mp & pos & Lm & ok).sum())),
+                                  spec_p=mcnemar_exact(int((~mp & pos & Nm & ok).sum()), int((mp & ~pos & Nm & ok).sum())))
     R['op_criteria'][k] = o
-R['op_criteria']['Romhilt-Estes points >=4, 12SL'] = op(RE >= 4, y)
+R['op_criteria']['Romhilt-Estes points >=4, 12SL'] = strip(CB.op(RE >= 4, y))
 ks8 = list(crit)
-for key in ('mcnemar_sens_p', 'mcnemar_spec_p'):
-    for k, a in zip(ks8, holm([R['op_criteria'][k][key] for k in ks8])): R['op_criteria'][k][key + '_holm'] = float(a)
+for key in ('sens_diff', 'spec_diff'):
+    for k, a in zip(ks8, holm([R['op_criteria'][k][key]['p'] for k in ks8])): R['op_criteria'][k][key]['p_holm'] = float(a)
+for key in ('sens_p', 'spec_p'):
+    for k, a in zip(ks8, holm([R['op_criteria'][k]['ecg_level_mcnemar'][key] for k in ks8])): R['op_criteria'][k]['ecg_level_mcnemar'][key + '_holm'] = float(a)
 # per-seed thresholds and operating points
 R['op_seeds'] = {}
 for sd in (42, 1, 2):
-    Tt, Vv = P[f'folds_raw_mv_s{sd}']; t_, _ = f1_threshold(yv, Vv.prob.values); R['op_seeds'][f's{sd}'] = dict(threshold=t_, **op(Tt.prob.values >= t_, y))
+    Tt, Vv = P[f'folds_raw_mv_s{sd}']; t_, _ = f1_threshold(yv, Vv.prob.values); R['op_seeds'][f's{sd}'] = dict(threshold=t_, **strip(CB.op(Tt.prob.values >= t_, y)))
 # ---------------- voltage-negative LVH ----------------
 okt = ~np.isnan(crit['Sokolow-Lyon, in-house'][0])
 vneg = okt & ~crit['Sokolow-Lyon, in-house'][1] & ~crit['Cornell voltage, in-house'][1]
 vneg12 = ~crit['Sokolow-Lyon, 12SL'][1] & ~crit['Cornell voltage, 12SL'][1]
 def vn(mask):
     Lp = mask & (y == 1); Nn = mask & (y == 0); tp = int((mp & Lp).sum()); fp = int((mp & Nn).sum())
-    return dict(n_lvh=int(Lp.sum()), n_nonlvh=int(Nn.sum()), detected=tp, sens=tp / Lp.sum(), sens_ci=wilson(tp, int(Lp.sum())),
-                fp=fp, fpr=fp / Nn.sum(), fpr_ci=wilson(fp, int(Nn.sum())), auc_within=auc_ci(y[mask], p[mask]))
+    return dict(n_lvh=int(Lp.sum()), n_nonlvh=int(Nn.sum()), detected=tp, sens=tp / Lp.sum(), sens_ci=CB.prop(mp & Lp, Lp)['ci'],
+                fp=fp, fpr=fp / Nn.sum(), fpr_ci=CB.prop(mp & Nn, Nn)['ci'], auc_within=CB.auc_ci(y, p, mask))
 R['voltage_negative_inhouse'] = vn(vneg); R['voltage_negative_12SL'] = vn(vneg12)
 R['voltage_positive_inhouse'] = vn(okt & ~vneg)
 # ---------------- calibration ----------------
-R['cal_raw'] = cal(y, p); R['cal_raw'].update(cal_boot(y, p)); R['cal_raw']['deciles'] = deciles(y, p)
+R['cal_raw'] = cal(y, p); R['cal_raw'].update(cal_boot(y, p, idx=CB.idx)); R['cal_raw']['deciles'] = deciles(y, p)
 pl = LogisticRegression(C=1e9, max_iter=1000).fit(logit(pv).reshape(-1, 1), yv)
 platt = lambda q: pl.predict_proba(logit(q).reshape(-1, 1))[:, 1]
 pp = platt(p); R['platt'] = dict(a=float(pl.intercept_[0]), b=float(pl.coef_[0][0]))
-R['cal_platt'] = cal(y, pp); R['cal_platt'].update(cal_boot(y, pp)); R['cal_platt']['deciles'] = deciles(y, pp)
+R['cal_platt'] = cal(y, pp); R['cal_platt'].update(cal_boot(y, pp, idx=CB.idx)); R['cal_platt']['deciles'] = deciles(y, pp)
+# decile observed frequencies keep Wilson intervals (graphical aid only; a percentile bootstrap is degenerate for deciles with no LVH ECGs)
 R['cal_raw_val'] = cal(yv, pv)
 # ---------------- label provenance ----------------
 auto = db.loc[ids, 'initial_autogenerated_report'].values.astype(bool)
 def subset(mask):
-    o = dict(n=int(mask.sum()), n_lvh=int(y[mask].sum()), model=auc_ci(y[mask], p[mask]))
+    o = dict(n=int(mask.sum()), n_lvh=int(y[mask].sum()), model=CB.auc_ci(y, p, mask))
     for k in ['Sokolow-Lyon, in-house', 'Sokolow-Lyon, 12SL', 'GE 12SL LVH statement']:
-        sc = crit[k][0]; ok = mask & ~np.isnan(sc); o[k] = delong_test(y[ok], p[ok], sc[ok]); o[k]['crit_auc'] = auc_ci(y[ok], sc[ok])
+        sc = crit[k][0]; ok = mask & ~np.isnan(sc); o[k] = CB.test(y, p, sc, ok); o[k]['crit_auc'] = CB.auc_ci(y, sc, ok)
     return o
 R['prov_human'] = subset(~auto); R['prov_auto'] = subset(auto)
 a1 = R['prov_human']['Sokolow-Lyon, in-house']; a2 = R['prov_auto']['Sokolow-Lyon, in-house']
-z = (a1['diff'] - a2['diff']) / np.sqrt(a1['se'] ** 2 + a2['se'] ** 2)
-R['prov_interaction_SLin'] = dict(diff_of_diffs=float(a1['diff'] - a2['diff']), p=float(2 * stats.norm.sf(abs(z))))
-m1 = R['prov_human']['model']; m2 = R['prov_auto']['model']; z = (m1['auc'] - m2['auc']) / np.sqrt(m1['se'] ** 2 + m2['se'] ** 2)
-R['prov_model_auc_diff'] = dict(diff=float(m1['auc'] - m2['auc']), p=float(2 * stats.norm.sf(abs(z))))
-R['prov_human_op'] = op(mp[~auto], y[~auto])
+slsc = crit['Sokolow-Lyon, in-house'][0]; okh = ~auto & ~np.isnan(slsc); oka = auto & ~np.isnan(slsc)
+dser = (CB.auc_series(y, p, okh) - CB.auc_series(y, slsc, okh)) - (CB.auc_series(y, p, oka) - CB.auc_series(y, slsc, oka))
+_i = CB.diff_of(a1['diff'] - a2['diff'], dser)
+R['prov_interaction_SLin'] = dict(diff_of_diffs=_i['diff'], lo=_i['lo'], hi=_i['hi'], se=_i['se'], p=_i['p'], n_lvh_auto=int(y[auto].sum()))
+_m = CB.diff_of(R['prov_human']['model']['auc'] - R['prov_auto']['model']['auc'], CB.auc_series(y, p, ~auto) - CB.auc_series(y, p, auto))
+R['prov_model_auc_diff'] = dict(diff=_m['diff'], lo=_m['lo'], hi=_m['hi'], p=_m['p'])
+R['prov_human_op'] = strip(CB.op(mp, y, ~auto))
 # ---------------- subgroups (post hoc; heterogeneity Wald chi-square; Holm over 5 variables) ----------------
 t = db.loc[ids]
 age = t.age.values.astype(float)
@@ -155,27 +173,40 @@ for var, lv in SG.items():
     for nm, mk in lv.items():
         r_ = dict(n=int(mk.sum()), n_lvh=int(y[mk].sum()))
         if y[mk].sum() >= 5 and (1 - y[mk]).sum() >= 5:
-            r_['model'] = auc_ci(y[mk], p[mk]); sc = crit['Sokolow-Lyon, in-house'][0]; ok = mk & ~np.isnan(sc)
-            r_['vs_SLin'] = delong_test(y[ok], p[ok], sc[ok]); r_['op'] = op(mp[mk], y[mk])
+            r_['model'] = CB.auc_ci(y, p, mk); sc = crit['Sokolow-Lyon, in-house'][0]; ok = mk & ~np.isnan(sc)
+            r_['vs_SLin'] = CB.test(y, p, sc, ok); r_['op'] = strip(CB.op(mp, y, mk))
         rows[nm] = r_
     est = [k for k in rows if 'model' in rows[k]]
-    het = heterogeneity([rows[k]['model']['auc'] for k in est], [rows[k]['model']['se'] for k in est]) if len(est) >= 2 else None
+    het = None
+    if len(est) >= 2:   # bootstrap Wald chi-square for equal AUCs across levels (covariance from the shared resamples)
+        A_ = np.array([rows[k]['model']['auc'] for k in est]); Ser = np.vstack([CB.auc_series(y, p, lv[k]) for k in est]).T
+        Ser = Ser[~np.isnan(Ser).any(1)]; C_ = np.hstack([-np.ones((len(est) - 1, 1)), np.eye(len(est) - 1)])
+        d_ = C_ @ A_; V_ = C_ @ np.cov(Ser.T) @ C_.T; Q_ = float(d_ @ np.linalg.solve(np.atleast_2d(V_), d_))
+        het = dict(Q=Q_, df=len(est) - 1, p=float(stats.chi2.sf(Q_, len(est) - 1)), method='patient-cluster bootstrap Wald')
     R['subgroups'][var] = dict(levels=rows, heterogeneity=het)
 testable = [v for v in R['subgroups'] if R['subgroups'][v]['heterogeneity'] is not None]
 for var, a in zip(testable, holm([R['subgroups'][v]['heterogeneity']['p'] for v in testable])): R['subgroups'][var]['heterogeneity']['p_holm'] = float(a)
 R['subgroups_n_testable'] = len(testable)
 R['subgroup_n_coverage'] = {var: int(sum(lv[k].sum() for k in lv)) for var, lv in SG.items()}
+# sensitivity at the fixed threshold, women minus men (patient-cluster bootstrap)
+male, female = SG['Sex']['Male'], SG['Sex']['Female']
+_sm = mp[male & (y == 1)].mean(); _sf = mp[female & (y == 1)].mean()
+_g = CB.diff_of(_sf - _sm, CB.series(lambda ix: mp[ix][female[ix] & (y[ix] == 1)].mean() - mp[ix][male[ix] & (y[ix] == 1)].mean()))
+R['sex_sens_gap'] = dict(male=float(_sm), female=float(_sf), male_k=int(mp[male & (y == 1)].sum()), male_n=int((male & (y == 1)).sum()),
+                         female_k=int(mp[female & (y == 1)].sum()), female_n=int((female & (y == 1)).sum()),
+                         male_ci=CB.prop(mp & male & (y == 1), male & (y == 1))['ci'], female_ci=CB.prop(mp & female & (y == 1), female & (y == 1))['ci'], **_g)
 # ---------------- development and normalization ablation (supplement) ----------------
 arms = {'raw_mv': p, 'zlead_amp': P['folds_zlead_amp_s42'][0].prob.values, 'global': P['folds_global_s42'][0].prob.values, 'zlead': P['folds_zlead_s42'][0].prob.values}
 pairs = [('raw_mv', 'zlead'), ('raw_mv', 'global'), ('raw_mv', 'zlead_amp'), ('zlead_amp', 'zlead'), ('global', 'zlead'), ('zlead_amp', 'global')]
-lad = {f'{a}_vs_{b}': delong_test(y, arms[a], arms[b]) for a, b in pairs}
+lad = {f'{a}_vs_{b}': CB.test(y, arms[a], arms[b]) for a, b in pairs}
 for k, a in zip(lad, holm([lad[k]['p'] for k in lad])): lad[k]['p_holm'] = float(a)
 R['ablation'] = lad
 # combined model + in-house SL (fit on validation), supplement
 Vv = VOL.loc[vids]; okv = (Vv.ok == 1).values
 cm = LogisticRegression(C=1e6, max_iter=1000).fit(np.c_[logit(pv[okv]), Vv.SL.values[okv]], yv[okv])
 ct = cm.decision_function(np.c_[logit(p[okt]), crit['Sokolow-Lyon, in-house'][0][okt]])
-R['combined'] = dict(coef=[float(cm.intercept_[0]), float(cm.coef_[0][0]), float(cm.coef_[0][1])], vs_model=delong_test(y[okt], ct, p[okt]))
+ctf = np.full(len(y), np.nan); ctf[okt] = ct
+R['combined'] = dict(coef=[float(cm.intercept_[0]), float(cm.coef_[0][0]), float(cm.coef_[0][1])], vs_model=CB.test(y, ctf, p, okt))
 # ---------------- occlusion ----------------
 R['occlusion'] = json.load(open(os.path.join(RES, 'occlusion_primary.json')))
 R['repro'] = json.load(open(os.path.join(RES, 'ptbxl_repro.json')))
@@ -244,7 +275,7 @@ okv_ = ~np.isnan(critv['Sokolow-Lyon, in-house'][0])
 R['SL_nonLVH_median_iqr_ptbxl_test'] = [float(np.nanmedian(crit['Sokolow-Lyon, in-house'][0][y == 0])), float(np.nanpercentile(crit['Sokolow-Lyon, in-house'][0][y == 0], 25)), float(np.nanpercentile(crit['Sokolow-Lyon, in-house'][0][y == 0], 75))]
 R['SL_LVH_median_iqr_ptbxl_test'] = [float(np.nanmedian(crit['Sokolow-Lyon, in-house'][0][y == 1])), float(np.nanpercentile(crit['Sokolow-Lyon, in-house'][0][y == 1], 25)), float(np.nanpercentile(crit['Sokolow-Lyon, in-house'][0][y == 1], 75))]
 net_, _ = load_model(PRIMARY); R['n_params'] = int(sum(q.numel() for q in net_.parameters()))
-R['georgia_completeness'] = json.load(open(os.path.join(GEORGIA_DIR, '..', 'georgia_completeness_final.json')))
+R['cluster_boot'] = dict(B=CB.B, seed=CB.seed, n_patients=CB.n_patients, patients_multi=CB.patients_multi, n_ecgs=CB.n)
 json.dump(R, open(os.path.join(RES, 'stats_v5.json'), 'w'), indent=1, default=float)
 json.dump(curves, open(os.path.join(RES, 'curves_v5.json'), 'w'))
 # patient-level-free prediction export (record IDs only)

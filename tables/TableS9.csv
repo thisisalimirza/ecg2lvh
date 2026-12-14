@@ -1,6 +1,6 @@
 "Supplementary Table S9. Calibration of the CNN on PTB-XL, as trained and after Platt recalibration."
 Evaluation,Calibration slope (95% CI),Calibration-in-the-large (95% CI),Brier score (95% CI),"Brier, prevalence-only reference",Mean predicted probability,Observed prevalence
-"PTB-XL test fold, as trained",0.76 (0.68–0.86),−1.58 (−1.83 to −1.34),0.063 (0.056–0.070),0.088,16.3%,9.7%
-"PTB-XL test fold, Platt-recalibrated",1.05 (0.94–1.18),−0.01 (−0.21 to 0.17),0.044 (0.038–0.049),0.088,9.8%,9.7%
+"PTB-XL test fold, as trained",0.76 (0.68–0.87),−1.58 (−1.83 to −1.32),0.063 (0.055–0.071),0.088,16.3%,9.7%
+"PTB-XL test fold, Platt-recalibrated",1.05 (0.94–1.20),−0.01 (−0.21 to 0.18),0.044 (0.038–0.050),0.088,9.8%,9.7%
 "PTB-XL validation fold, as trained",0.72,−1.56,0.061,0.087,15.9%,9.6%
-"Bootstrap 95% CIs (1,000 resamples). Platt recalibration, fitted on the validation fold: logit(p′) = −1.37 + 0.72 × logit(p). Calibration-in-the-large is the intercept of a logistic model with the model logit as offset."
+"Patient-cluster bootstrap 95% CIs (2,000 resamples of test-fold patients with all their ECGs). Platt recalibration, fitted on the validation fold: logit(p′) = −1.37 + 0.72 × logit(p). Calibration-in-the-large is the intercept of a logistic model with the model logit as offset."

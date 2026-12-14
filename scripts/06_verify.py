@@ -57,14 +57,14 @@ L = os.environ.get('LOCKED_RECOMPUTE_JSON', '')   # optional second recomputatio
 if os.path.exists(L):
     K = json.load(open(L))
     chk('locked: raw_mv s42 AUC', K['runs']['folds_raw_mv_s42']['auc'], S['runs']['folds_raw_mv_s42']['auc'], 1e-9)
-    chk('locked: DeLong lower', K['runs']['folds_raw_mv_s42']['lo'], S['runs']['folds_raw_mv_s42']['lo'], 1e-9)
+    chk('locked: DeLong lower', K['runs']['folds_raw_mv_s42']['lo'], S['runs']['folds_raw_mv_s42']['delong']['lo'], 1e-9)
     chk('locked: threshold', K['threshold']['value'], S['threshold']['value'], 1e-9)
     chk('locked: voltage-negative detected', K['voltage_negative_inhouse']['detected'], S['voltage_negative_inhouse']['detected'])
     chk('locked: cardiologist-written AUC', K['provenance_cardiologist_written']['model']['auc'], S['prov_human']['model']['auc'], 1e-9)
     for k in K['criteria_raw_mv_s42']:
         k2 = k.replace('Romhilt-Estes (approx.) points', 'Romhilt-Estes points')
         chk(f'locked: {k} diff', K['criteria_raw_mv_s42'][k]['diff'], S['criteria']['s42'][k2]['diff'], 1e-9)
-        chk(f'locked: {k} Holm P', K['criteria_raw_mv_s42'][k]['p_holm'], S['criteria']['s42'][k2]['p_holm'], 1e-12)
+        chk(f'locked: {k} Holm P', K['criteria_raw_mv_s42'][k]['p_holm'], S['criteria_delong']['s42'][k2]['p_holm'], 1e-12)
     chk('locked: calibration slope', K['cal_raw']['slope'], S['cal_raw']['slope'], 1e-6); chk('locked: Platt slope', K['cal_platt_val']['slope'], S['cal_platt']['slope'], 1e-6)
 n = len(checks); k = sum(c[1] for c in checks)
 print(f'\nVERIFICATION: {k}/{n} checks passed ({100*k/n:.1f}%)')

@@ -10,7 +10,7 @@ A one-dimensional residual network reads 12-lead ECGs in calibrated millivolts a
 | --- | --- |
 | PTB-XL test fold (patient-cluster bootstrap) | 0.953 (0.941–0.965) |
 | Ningbo, external (DeLong) | 0.975 (0.970–0.979) |
-| Georgia, external (DeLong) | 0.911 (0.904–0.919) |
+| Georgia, external (DeLong) | 0.911 (0.904–0.918) |
 
 The full set of tables and figures is in `tables/` and `figures/`; every reported number is in `results/stats_v5.json` and `results/additional_analyses.json`.
 
@@ -23,11 +23,12 @@ The full set of tables and figures is in `tables/` and `figures/`; every reporte
 | `weights/` | `SHA256SUMS`, training logs and summaries of all 8 models; the checkpoints themselves (`best_model.pt`) are GitHub Release assets |
 | `results/` | summary statistics as JSON, curves and independent-verification output; no per-ECG data |
 | `figures/`, `tables/` | main and supplementary figures (PNG at 300 dpi, PDF, SVG) and tables (CSV) |
+| `reproduce.sh`, `reproduce_full_mac.sh` | one-command reproduction from the released weights; the Mac script also sets up Python and logs the run |
 | `MODEL_CARD.md` | intended use, data, performance, calibration and limits of the model |
 
 ## Setup
 
-Requirements: Linux or macOS, Python 3.13, about twelve gigabytes of free disk space (nine for the data, the rest for the millivolt cache and checkpoints). No GPU is needed.
+Requirements: Linux or macOS, Python 3.13, about sixteen gigabytes of free disk space (about nine for the data, five for the millivolt cache, the rest for the checkpoints and Python packages). No GPU is needed.
 
 ```
 git clone https://github.com/thisisalimirza/ecg2lvh.git && cd ecg2lvh
@@ -48,11 +49,21 @@ No data are included. Download them from the official sources (all are open acce
 | ecg-arrhythmia (Chapman-Shaoxing and Ningbo) | 1.0.0 | https://physionet.org/content/ecg-arrhythmia/1.0.0/ |
 | PhysioNet/Computing in Cardiology Challenge 2021, training/georgia | 1.0.3 | https://physionet.org/content/challenge-2021/1.0.3/ |
 
-`bash scripts/00_download_data.sh` downloads all four into `data/`. To use copies you already have, set `PTBXL_DIR`, `PTBXL_WF`, `PTBXL_PLUS_DIR`, `NINGBO_DIR` and `GEORGIA_DIR` (defaults and layout are at the top of `src/common.py`).
+`bash scripts/00_download_data.sh` downloads all four into `data/` (`DATASETS=georgia` selects one). Georgia is fetched folder by folder, because the release lists some records in the RECORDS file of one folder and stores them in the next; the script then reports how many records are stored and whether any listed record is missing. Which external records are analysed is decided by `scripts/02_external_inference.py` from each record itself (sampling rate, lead order, readability, at least 1 s of signal), and the reason is written for every record. To use copies you already have, set `PTBXL_DIR`, `PTBXL_WF`, `PTBXL_PLUS_DIR`, `NINGBO_DIR` and `GEORGIA_DIR` (defaults and layout are at the top of `src/common.py`).
+
+### How to cite the data
+
+Each PhysioNet project asks users to cite the dataset, its original publication and the PhysioNet platform:
+
+- **PTB-XL.** Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T. PTB-XL, a large publicly available electrocardiography dataset (version 1.0.3). PhysioNet. 2022. doi:10.13026/kfzx-aw45. Wagner P, Strodthoff N, Bousseljot RD, Kreiseler D, Lunze FI, Samek W, Schaeffter T. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154. doi:10.1038/s41597-020-0495-6.
+- **PTB-XL+.** Strodthoff N, Mehari T, Nagel C, Aston PJ, Sundar A, Graff C, Kanters JK, Haverkamp W, Dössel O, Loewe A, Bär M, Schaeffter T. PTB-XL+, a comprehensive electrocardiographic feature dataset (version 1.0.1). PhysioNet. 2023. doi:10.13026/g6h6-7g88. Strodthoff N, Mehari T, Nagel C, et al. PTB-XL+, a comprehensive electrocardiographic feature dataset. Sci Data. 2023;10:279. doi:10.1038/s41597-023-02153-8.
+- **ecg-arrhythmia (Ningbo and Chapman-Shaoxing).** Zheng J, Guo G, Anderson KL, Chu H, Rakovski C. A large scale 12-lead electrocardiogram database for arrhythmia study (version 1.0.0). PhysioNet. 2022. doi:10.13026/wgex-er52. Zheng J, Chu H, Struppa D, et al. Optimal multi-stage arrhythmia classification approach. Sci Rep. 2020;10:2898. doi:10.1038/s41598-020-59821-7.
+- **Challenge 2021 (Georgia).** Reyna M, Sadr N, Gu A, Perez Alday EA, Liu C, Seyedi S, Shah A, Clifford G. Will two do? Varying dimensions in electrocardiography: the PhysioNet/Computing in Cardiology Challenge 2021 (version 1.0.3). PhysioNet. 2022. doi:10.13026/34va-7q14. Reyna MA, Sadr N, Perez Alday EA, et al. Will two do? Varying dimensions in electrocardiography: the PhysioNet/Computing in Cardiology Challenge 2021. Comput Cardiol. 2021;48:1-4. doi:10.23919/CinC53138.2021.9662687. The Georgia database is described in Perez Alday EA, Gu A, Shah AJ, et al. Classification of 12-lead ECGs: the PhysioNet/Computing in Cardiology Challenge 2020. Physiol Meas. 2020;41:124003. doi:10.1088/1361-6579/abc960.
+- **PhysioNet.** Pollard T, Moody BE, Lehman L, Gow B, Fernandes C, Xie C, Johnson A, Mark RG, Heldt T. PhysioNet as a global platform for biomedical research. Nature Health. 2026;1(8):792-795. doi:10.1038/s44360-026-00096-z.
 
 ## Trained weights
 
-The eight checkpoints are attached to the GitHub Release `v1.0` (https://github.com/thisisalimirza/ecg2lvh/releases/tag/v1.0), one file per model, each far below the two-gigabyte asset limit. `bash scripts/00c_download_weights.sh` places them in `weights/<run>/best_model.pt` and verifies them against `weights/SHA256SUMS`. The primary model is `folds_raw_mv_s42`.
+The eight checkpoints are attached to the GitHub Release `v1.1` (https://github.com/thisisalimirza/ecg2lvh/releases/tag/v1.1; the same files as release v1.0), one file per model, each far below the two-gigabyte asset limit. `bash scripts/00c_download_weights.sh` places them in `weights/<run>/best_model.pt` and verifies them against `weights/SHA256SUMS`. The primary model is `folds_raw_mv_s42`.
 
 ## Run order
 
@@ -74,6 +85,10 @@ The eight checkpoints are attached to the GitHub Release `v1.0` (https://github.
 | `scripts/06_verify.py` | independent recomputation of the headline numbers (91 checks) |
 
 Inference on CPU reproduces the stored probabilities to within 1e-6. Rerunning the scripts from the prediction step onward on your own copy of the data regenerates the contents of `results/`, `figures/` and `tables/`.
+
+**Full reproduction on a Mac.** `bash reproduce_full_mac.sh` creates a virtual environment, installs the pinned packages, downloads the data and weights and runs `reproduce.sh` with a timestamped log (`reproduce_log.txt`). On an Apple M1 Max expect about 2 to 3 hours: roughly 1 to 2 hours of downloading (about 9 GB; depends on the connection) and about 1 hour of CPU computation. About 16 GB of free disk space is needed.
+
+**Quick checks.** `PRED_LIMIT=200 bash scripts/01a_predict_ptbxl.sh` predicts a subset of folds 9 and 10, and `LIMIT_RECORDS=500 python scripts/02_external_inference.py ningbo` processes the first 500 records of a cohort. These are smoke tests only; their outputs overwrite the full-run files and do not reproduce the published numbers.
 
 ## Training (optional)
 

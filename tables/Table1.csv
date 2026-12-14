@@ -1,9 +1,9 @@
 "Table 1. Characteristics of the development, test and external cohorts."
 Characteristic,PTB-XL training (folds 1–8),PTB-XL validation (fold 9),PTB-XL test (fold 10),Ningbo,Georgia
-"ECGs, n","17,418","2,183","2,198","34,904","10,334"
+"ECGs, n","17,418","2,183","2,198","34,904","10,344"
 "Patients, n","15,023","1,942","1,904",not available,not available
-"LVH label, n (%)","1,708 (9.8)",210 (9.6),214 (9.7),632 (1.8),"1,231 (11.9)"
-"Female, n (%)","8,329 (47.8)","1,050 (48.1)","1,066 (48.5)","15,162 (43.4)","4,786 (46.3)"
+"LVH label, n (%)","1,708 (9.8)",210 (9.6),214 (9.7),632 (1.8),"1,232 (11.9)"
+"Female, n (%)","8,329 (47.8)","1,050 (48.1)","1,066 (48.5)","15,162 (43.4)","4,793 (46.3)"
 "Age, years, median (IQR)",61 (50–72),62 (49–73),63 (50–74),61 (47–72),62 (51–72)
 Label source,"PTB-XL SCP-ECG statement ""LVH""","PTB-XL SCP-ECG statement ""LVH""","PTB-XL SCP-ECG statement ""LVH""",SNOMED CT 164873001,SNOMED CT 164873001
 "PTB-XL folds are patient-disjoint. Ages above 89 years are coded as 300 in PTB-XL and were excluded from the age summary (34 test ECGs). External cohorts provide no patient identifiers; the Ningbo column describes all readable records, and comparisons with voltage criteria use the 34,875 with a valid voltage measurement and known sex (Table 3). IQR, interquartile range."

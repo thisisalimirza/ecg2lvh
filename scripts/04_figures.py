@@ -90,21 +90,21 @@ for var, d in R['subgroups'].items():
         if 'vs_SLin' in r: rows.append((f"{SHORT[var]}: {LVL.get(lv, lv)}".replace('>=', '\u2265'), r['vs_SLin']))
 rows.append(('External cohorts (frozen CNN)', None))
 for k, nm in ext: rows.append((nm, E[k]['vs_SL_s42']))
-fig, ax = plt.subplots(figsize=(7.4, 0.3 * len(rows) + 1.0))
+fig, ax = plt.subplots(figsize=(8.6, 0.36 * len(rows) + 1.2))
 labs = []
 for i, (lab, d) in enumerate(rows[::-1]):
     labs.append(lab)
     if d is None: continue
     col = COL['SL'] if lab in [nm for _, nm in ext] else COL['model']
     ax.errorbar(d['diff'], i, xerr=[[d['diff'] - d['lo']], [d['hi'] - d['diff']]], fmt='o', color=col, ms=4, capsize=2.5, lw=1.1)
-    ax.text(1.02, i, (f"{d['diff']:+.3f} ({d['lo']:+.3f} to {d['hi']:+.3f})   {d['n']:,}/{d['n_pos']:,}").replace('-', '\u2212'), transform=ax.get_yaxis_transform(), va='center', fontsize=8)
-ax.text(1.02, len(rows) - 0.3, 'Difference (95% CI)   ECGs/LVH', transform=ax.get_yaxis_transform(), va='bottom', fontsize=8, fontweight='bold')
-ax.set_yticks(range(len(rows))); ax.set_yticklabels(labs, fontsize=8.5)
+    ax.text(1.02, i, (f"{d['diff']:+.3f} ({d['lo']:+.3f} to {d['hi']:+.3f})   {d['n']:,}/{d['n_pos']:,}").replace('-', '\u2212'), transform=ax.get_yaxis_transform(), va='center', fontsize=10)
+ax.text(1.02, len(rows) - 0.3, 'Difference (95% CI)   ECGs/LVH', transform=ax.get_yaxis_transform(), va='bottom', fontsize=10, fontweight='bold')
+ax.set_yticks(range(len(rows))); ax.set_yticklabels(labs, fontsize=10.5)
 for t, (lab, d) in zip(ax.get_yticklabels(), rows[::-1]):
     if d is None: t.set_fontweight('bold')
 ax.axvline(0, color='#555555', lw=0.7); ax.set_ylim(-0.6, len(rows) - 0.4)
-ax.set_xlabel('AUC difference, CNN minus in-house Sokolow-Lyon voltage (95% CI)', fontsize=9); ax.tick_params(axis='x', labelsize=8.5)
-save(fig, 'Figure5_forest_auc_difference', 'Positive values favour the CNN. Same ECGs for both methods in every row. 95% CIs: patient-cluster bootstrap for All ECGs, DeLong for the other rows. BBB, bundle branch block.\nData: PTB-XL v1.0.3 test fold; Ningbo, PhysioNet ecg-arrhythmia v1.0.0; Georgia, PhysioNet/CinC Challenge 2021 v1.0.3.')
+ax.set_xlabel('AUC difference, CNN minus in-house Sokolow-Lyon voltage (95% CI)', fontsize=10.5); ax.tick_params(axis='x', labelsize=10)
+save(fig, 'Figure5_forest_auc_difference', 'Positive values favour the CNN. Same ECGs for both methods in every row. 95% CIs: patient-cluster bootstrap for PTB-XL rows; DeLong for external cohorts (no patient identifiers released). BBB, bundle branch block.\nData: PTB-XL v1.0.3 test fold; Ningbo, PhysioNet ecg-arrhythmia v1.0.0; Georgia, PhysioNet/CinC Challenge 2021 v1.0.3.')
 # ---------- Supplementary figures ----------
 oc = R['occlusion']['conditions']; ks = list(oc)
 fig, ax = plt.subplots(figsize=(6.5, 0.22 * len(ks) + 0.8))

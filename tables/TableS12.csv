@@ -1,17 +1,17 @@
 Supplementary Table S12. Input-normalization ablation: development models and paired comparisons.
 Model (input normalization),Seed,Test AUC (95% CI),Average precision,Best epoch
-"Millivolt, per-lead mean removed (primary)",Seed 42,0.953 (0.942–0.965),0.746,19
+"Millivolt, per-lead mean removed (primary)",Seed 42,0.953 (0.941–0.965),0.746,19
 "Millivolt, per-lead mean removed (primary)",Seed 1,0.952 (0.940–0.964),0.743,18
-"Millivolt, per-lead mean removed (primary)",Seed 2,0.952 (0.940–0.964),0.748,20
-Per-lead standardized,Seed 42,0.892 (0.869–0.914),0.553,20
-Per-lead standardized,Seed 1,0.894 (0.872–0.915),0.558,23
-Per-lead standardized,Seed 2,0.894 (0.872–0.916),0.539,16
-One scale per recording,Seed 42,0.904 (0.884–0.924),0.592,12
-Per-lead standardized plus 12 per-lead log standard deviations,Seed 42,0.938 (0.923–0.952),0.689,13
-Millivolt minus per-lead standardized (seed 42; DeLong),,0.061 (0.043–0.080),Holm P = 4.3×10^−10,
-Millivolt minus one scale per recording (seed 42; DeLong),,0.049 (0.033–0.065),Holm P = 8.8×10^−9,
-Millivolt minus standardized plus amplitudes (seed 42; DeLong),,0.016 (0.006–0.025),Holm P = 0.002,
-Standardized plus amplitudes minus standardized (seed 42; DeLong),,0.046 (0.027–0.064),Holm P = 5.8×10^−6,
-One scale per recording minus standardized (seed 42; DeLong),,0.012 (−0.004 to 0.029),Holm P = 0.150,
-Standardized plus amplitudes minus one scale (seed 42; DeLong),,0.033 (0.014–0.053),Holm P = 0.002,
-"All models: identical network, training recipe and data; only the input normalization differs. Paired differences use the seed-42 runs, Holm-adjusted across the six comparisons. The three-run mean of the standardized model is 0.893 (SD 0.001)."
+"Millivolt, per-lead mean removed (primary)",Seed 2,0.952 (0.939–0.964),0.748,20
+Per-lead standardized,Seed 42,0.892 (0.867–0.914),0.553,20
+Per-lead standardized,Seed 1,0.894 (0.871–0.915),0.558,23
+Per-lead standardized,Seed 2,0.894 (0.872–0.915),0.539,16
+One scale per recording,Seed 42,0.904 (0.883–0.923),0.592,12
+Per-lead standardized plus 12 per-lead log standard deviations,Seed 42,0.938 (0.922–0.952),0.689,13
+Millivolt minus per-lead standardized (seed 42),,0.061 (0.044–0.082),Holm P = 1.9×10^−9,
+Millivolt minus one scale per recording (seed 42),,0.049 (0.034–0.066),Holm P = 5.9×10^−9,
+Millivolt minus standardized plus amplitudes (seed 42),,0.016 (0.005–0.027),Holm P = 0.006,
+Standardized plus amplitudes minus standardized (seed 42),,0.046 (0.028–0.065),Holm P = 1.3×10^−5,
+One scale per recording minus standardized (seed 42),,0.012 (−0.004 to 0.033),Holm P = 0.184,
+Standardized plus amplitudes minus one scale (seed 42),,0.033 (0.014–0.054),Holm P = 0.003,
+"PTB-XL test fold. All models: identical network, training recipe and data; only the input normalization differs. Patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals); paired differences use the seed-42 runs, Wald P from the bootstrap standard error, Holm-adjusted across the six comparisons. The three-run mean of the standardized model is 0.893 (SD 0.001)."

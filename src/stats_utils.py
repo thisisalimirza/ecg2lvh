@@ -80,11 +80,14 @@ def cal(yy, pp):
     return dict(brier=float(brier_score_loss(yy, pp)), mean_pred=float(pp.mean()), prevalence=float(np.mean(yy)),
                 slope=float(m.coef_[0][0]), citl=float(citl), brier_null=float(brier_score_loss(yy, np.full(len(yy), np.mean(yy)))))
 
-def cal_boot(yy, pp, B=1000, seed=42):
+def cal_boot(yy, pp, B=1000, seed=42, idx=None):
+    """bootstrap CIs; idx: precomputed (patient-cluster) resamples, otherwise ECG-level resampling"""
     rng = np.random.default_rng(seed); n = len(yy); s = []; c = []; b = []
     import statsmodels.api as sm
-    for _ in range(B):
-        i = rng.integers(0, n, n)
+    draws = idx if idx is not None else (rng.integers(0, n, n) for _ in range(B))
+    if idx is not None: B = len(idx)
+    for i in draws:
+        n = len(i)
         if yy[i].min() == yy[i].max(): continue
         l = logit(pp[i]); s.append(LogisticRegression(C=1e9, max_iter=1000).fit(l.reshape(-1, 1), yy[i]).coef_[0][0])
         c.append(sm.GLM(yy[i], np.ones((n, 1)), family=sm.families.Binomial(), offset=l).fit().params[0]); b.append(brier_score_loss(yy[i], pp[i]))
@@ -99,10 +102,11 @@ def deciles(yy, pp, k=10):
         out.append(dict(mean_pred=float(pp[mk].mean()), obs=kk / nn, obs_ci=wilson(kk, nn), n=nn))
     return out
 
-def ap_boot(yy, pp, B=2000, seed=42):
+def ap_boot(yy, pp, B=2000, seed=42, idx=None):
     rng = np.random.default_rng(seed); n = len(yy); v = []
-    for _ in range(B):
-        i = rng.integers(0, n, n)
+    draws = idx if idx is not None else (rng.integers(0, n, n) for _ in range(B))
+    if idx is not None: B = len(idx)
+    for i in draws:
         if yy[i].min() != yy[i].max(): v.append(average_precision_score(yy[i], pp[i]))
     return dict(ap=float(average_precision_score(yy, pp)), lo=float(np.percentile(v, 2.5)), hi=float(np.percentile(v, 97.5)), B=B)
 

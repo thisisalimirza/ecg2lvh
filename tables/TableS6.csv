@@ -1,5 +1,5 @@
 Supplementary Table S6. Patient clustering: patient-cluster bootstrap and one-ECG-per-patient analyses.
-Comparator,"All ECGs, DeLong: difference (95% CI)","All ECGs, patient-cluster bootstrap: difference (95% CI); Holm P",One random ECG per patient: difference (95% CI); Holm P,First ECG per patient: difference (95% CI); Holm P
+Comparator,"All ECGs, ECG-level DeLong (reference): difference (95% CI)","All ECGs, patient-cluster bootstrap: difference (95% CI); Holm P",One random ECG per patient: difference (95% CI); Holm P,First ECG per patient: difference (95% CI); Holm P
 CNN AUC (95% CI),0.953 (0.942–0.965),0.953 (0.941–0.965),0.953 (0.940–0.966),0.953 (0.940–0.966)
 ECGs; LVH ECGs,"2,198; 214","2,198; 214","1,904; 195","1,904; 190"
 "Sokolow-Lyon, in-house",0.077 (0.052–0.102),0.077 (0.049–0.108); 2.5×10^−7,0.068 (0.043–0.093); 8.0×10^−8,0.066 (0.040–0.091); 3.4×10^−7

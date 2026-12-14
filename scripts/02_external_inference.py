@@ -5,7 +5,8 @@ Georgia: PhysioNet/CinC Challenge 2021 v1.0.3 training/georgia (Emory, Atlanta),
 Label: SNOMED CT 164873001 (left ventricular hypertrophy) in the #Dx header line.
 Signals: ADC values converted to mV with each lead's header gain and baseline; first 10 s at 500 Hz; per-lead mean removed
 (identical to training); shorter records zero-padded (counted). Eligibility: 500 Hz, 12 leads in standard order, readable.
-Records with a flat (zero-variance) lead are kept and flagged. Sokolow-Lyon and Cornell measured by common.amps().
+Records shorter than 1 s (500 samples) are excluded. Records with a flat (zero-variance) lead are kept and flagged.
+Every exclusion is decided here from the record itself and written to the status column; no record list is supplied. Sokolow-Lyon and Cornell measured by common.amps().
 usage: python 02_external_inference.py {ningbo|chapman|georgia}"""
 import sys, os, glob, json, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
@@ -18,6 +19,8 @@ if cohort in ('ningbo', 'chapman'):
     hs = [h for h in hs if (num(h) >= 10647) == (cohort == 'ningbo')]
 else:
     hs = sorted(glob.glob(os.path.join(GEORGIA_DIR, 'g*', 'E*.hea')))
+if os.environ.get('LIMIT_RECORDS'):   # smoke tests only: the first N records of the cohort
+    hs = hs[:int(os.environ['LIMIT_RECORDS'])]
 def work(h):
     r = dict(record=os.path.basename(h)[:-4], cohort=cohort)
     try: info = read_challenge(h)

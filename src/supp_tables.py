@@ -2,6 +2,7 @@
 fx(text, description) registers a design constant or definition (identity when no ledger is attached)."""
 from tables import CRIT_ORDER, CUTOFF, ci3, auc_cell, pct_cell, DASH, MINUS
 _id = lambda t, d='': t
+CLN = 'patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals)'
 
 def _lr(v, base, k):
     return f"{v(base + [k, 0], 'd1' if k == 'lr_pos' else 'd2')} ({v(base + [k, 1], 'd1' if k == 'lr_pos' else 'd2')}{DASH}{v(base + [k, 2], 'd1' if k == 'lr_pos' else 'd2')})"
@@ -13,6 +14,12 @@ def pcell(v, S, base, key):
         for k in base + [key]: x = x[k]
     except (KeyError, TypeError): return '\u2014'
     return v(base + [key], 'pv')
+
+def _pd(v, S, b, key):
+    """paired difference in percentage points with CI and Holm P, or an em dash"""
+    if key not in S[b[0]][b[1]] or S[b[0]][b[1]][key].get('diff') is None: return '\u2014'
+    q = b + [key]; ci = ci3(v, q, fmt='pp1')
+    return f"{v(q + ['diff'], 'pp1')} ({ci}); {v(q + ['p_holm'], 'pvcl')}"
 
 def s1(v, S, fx=_id):
     h = ['Method', 'Measurement source', 'Definition of the score', 'Cut-off for sensitivity and specificity', 'Continuous score used for the AUC']
@@ -43,16 +50,16 @@ def s2(v, S, fx=_id):
     return 'Supplementary Table S3. Comparison with the eight conventional methods in each of the three training runs.', h, rows, note
 
 def s3(v, S, fx=_id):
-    h = ['Method', 'TP / FN / FP / TN', 'Sensitivity (95% CI)', 'Specificity (95% CI)', 'PPV (95% CI)', 'NPV (95% CI)', 'LR+ (95% CI)', 'LR\u2212 (95% CI)', 'McNemar, sensitivity vs CNN: Holm P', 'McNemar, specificity vs CNN: Holm P']
+    h = ['Method', 'TP / FN / FP / TN', 'Sensitivity (95% CI)', 'Specificity (95% CI)', 'PPV (95% CI)', 'NPV (95% CI)', 'LR+ (95% CI)', 'LR\u2212 (95% CI)', 'Sensitivity, CNN minus method, percentage points (95% CI); Holm P', 'Specificity, CNN minus method, percentage points (95% CI); Holm P']
     def row(name, b, mc=True):
         return [name, ' / '.join(v(b + [k], 'int') for k in ('tp', 'fn', 'fp', 'tn')), pct_cell(v, b, 'sens'), pct_cell(v, b, 'spec'), pct_cell(v, b, 'ppv'), pct_cell(v, b, 'npv'),
-                _lr(v, b, 'lr_pos'), _lr(v, b, 'lr_neg'), pcell(v, S, b, 'mcnemar_sens_p_holm') if mc else '\u2014', pcell(v, S, b, 'mcnemar_spec_p_holm') if mc else '\u2014']
+                _lr(v, b, 'lr_pos'), _lr(v, b, 'lr_neg'), _pd(v, S, b, 'sens_diff') if mc else '\u2014', _pd(v, S, b, 'spec_diff') if mc else '\u2014']
     rows = [row(f"CNN, millivolt input (threshold {v(['threshold', 'value'], 'd3')})", ['op_model'], mc=False)]
     rows += [row(k, ['op_criteria', k]) for k in CRIT_ORDER]
     rows += [row('Romhilt-Estes points \u22654, 12SL', ['op_criteria', 'Romhilt-Estes points >=4, 12SL'])]
-    note = ('PTB-XL test fold. Cut-offs as in Supplementary Table S2; the CNN threshold was fixed on the validation fold. Wilson CIs for proportions, log-method CIs for likelihood ratios. '
-            'Exact McNemar tests compare the CNN with each method on the same ECGs (sensitivity among LVH ECGs, specificity among ECGs without LVH), Holm-adjusted across the eight standard comparators.')
-    return 'Supplementary Table S4. Operating characteristics of the CNN and of every comparator at its cut-off, with McNemar tests.', h, rows, note
+    note = ('PTB-XL test fold. Cut-offs as in Supplementary Table S2; the CNN threshold was fixed on the validation fold. Patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals) for proportions, likelihood ratios and paired differences. '
+            'Paired differences compare the CNN with each method on the same ECGs (sensitivity among LVH ECGs, specificity among ECGs without LVH); P values from a Wald test on the bootstrap standard error, Holm-adjusted across the eight standard comparators within sensitivity and within specificity. Romhilt-Estes ≥4 points is a supplementary cut-off and was not tested.')
+    return 'Supplementary Table S4. Operating characteristics of the CNN and of every comparator at its cut-off, with paired comparisons.', h, rows, note
 
 def s4(v, S, fx=_id):
     h = ['Stratum (defined by)', 'LVH ECGs, n', 'Flagged by CNN: n (% , 95% CI)', 'ECGs without LVH, n', 'Flagged by CNN: n (%, 95% CI)', 'CNN AUC within stratum (95% CI)']
@@ -63,7 +70,7 @@ def s4(v, S, fx=_id):
             row('Voltage-negative (12SL Sokolow-Lyon and Cornell below cut-off)', ['voltage_negative_12SL']),
             row('Voltage-positive (in-house Sokolow-Lyon or Cornell at or above cut-off)', ['voltage_positive_inhouse'])]
     h[2] = 'Flagged by CNN among LVH ECGs: n (proportion, 95% CI)'; h[4] = 'Flagged by CNN among ECGs without LVH: n (proportion, 95% CI)'
-    note = 'PTB-XL test fold, CNN at the validation-selected threshold. Wilson 95% CIs; AUC CIs by DeLong\'s method.'
+    note = 'PTB-XL test fold, CNN at the validation-selected threshold. Patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals) for proportions and AUCs.'
     return 'Supplementary Table S5. Performance of the CNN in strata defined by conventional voltage criteria.', h, rows, note
 
 def s5(v, S, fx=_id):
@@ -74,7 +81,7 @@ def s5(v, S, fx=_id):
                 (f"{v(b + ['brier'], 'd3')} ({v(b + ['brier_ci', 0], 'd3')}{DASH}{v(b + ['brier_ci', 1], 'd3')})" if ci else v(b + ['brier'], 'd3')),
                 v(b + ['brier_null'], 'd3'), v(b + ['mean_pred'], 'pct'), v(b + ['prevalence'], 'pct')]
     rows = [row('PTB-XL test fold, as trained', ['cal_raw']), row('PTB-XL test fold, Platt-recalibrated', ['cal_platt']), row('PTB-XL validation fold, as trained', ['cal_raw_val'], ci=False)]
-    note = (f"Bootstrap 95% CIs ({v(['cal_raw', 'B'], 'int')} resamples). Platt recalibration, fitted on the validation fold: logit(p\u2032) = {v(['platt', 'a'], 'd2')} + {v(['platt', 'b'], 'd2')} \u00d7 logit(p). "
+    note = (f"Patient-cluster bootstrap 95% CIs ({v(['cal_raw', 'B'], 'int')} resamples of test-fold patients with all their ECGs). Platt recalibration, fitted on the validation fold: logit(p\u2032) = {v(['platt', 'a'], 'd2')} + {v(['platt', 'b'], 'd2')} \u00d7 logit(p). "
             'Calibration-in-the-large is the intercept of a logistic model with the model logit as offset.')
     return 'Supplementary Table S9. Calibration of the CNN on PTB-XL, as trained and after Platt recalibration.', h, rows, note
 
@@ -94,7 +101,7 @@ def s6(v, S, fx=_id):
             rows.append([var, 'Heterogeneity of AUC across levels', '', '', f"\u03c7\u00b2 = {v(b + ['Q'], 'd2')}, df = {v(b + ['df'], 'intnc')}", f"P = {v(b + ['p'], 'pv')}", f"Holm-adjusted P = {v(b + ['p_holm'], 'pv')}", ''])
         else:
             rows.append([var, 'Heterogeneity of AUC across levels', '', '', 'not tested (fewer than two estimable levels)', '', '', ''])
-    note = ('PTB-XL test fold; subgroups defined after the primary analysis. Heterogeneity: Wald \u03c7\u00b2 test of equal AUC across levels; Holm adjustment across the variables with at least two estimable levels. '
+    note = ('PTB-XL test fold; subgroups defined after the primary analysis. Patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals). Heterogeneity: Wald \u03c7\u00b2 test of equal AUC across levels using the bootstrap covariance of the level AUCs; Holm adjustment across the variables with at least two estimable levels. '
             'Levels with too few LVH ECGs for an AUC are marked not estimable. Race and ethnicity are not recorded in PTB-XL.')
     return 'Supplementary Table S11. Performance of the CNN in subgroups of the PTB-XL test fold.', h, rows, note
 
@@ -107,11 +114,12 @@ def s7(v, S, fx=_id):
                 f"{v(b + ['GE 12SL LVH statement', 'diff'], 'd3')} ({ci3(v, b + ['GE 12SL LVH statement'])}); {v(b + ['GE 12SL LVH statement', 'p'], 'pv')}"]
     rows = [row('Written by a cardiologist', ['prov_human']), row('Generated by the recording device', ['prov_auto'])]
     ph = ['prov_human_op']
-    note = (f"PTB-XL test fold. Test of the difference between the two subsets in the CNN advantage over in-house Sokolow-Lyon voltage: difference of AUC differences {v(['prov_interaction_SLin', 'diff_of_diffs'], 'd3')}, P = {v(['prov_interaction_SLin', 'p'], 'pv')}. "
-            f"Difference in the CNN's own AUC between subsets: {v(['prov_model_auc_diff', 'diff'], 'd3')}, P = {v(['prov_model_auc_diff', 'p'], 'pv')}. "
+    note = (f"PTB-XL test fold. Test of the difference between the two subsets in the CNN advantage over in-house Sokolow-Lyon voltage: difference of AUC differences {v(['prov_interaction_SLin', 'diff_of_diffs'], 'd3')} (95% CI {v(['prov_interaction_SLin', 'lo'], 'd4')}{DASH}{v(['prov_interaction_SLin', 'hi'], 'd3')}), P = {v(['prov_interaction_SLin', 'p'], 'pv')}; exploratory, with {v(['prov_interaction_SLin', 'n_lvh_auto'], 'int')} LVH ECGs in the device-generated subset. "
+            "Patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals); P values from a Wald test on the bootstrap standard error. "
+            f"Difference in the CNN's own AUC between subsets: {v(['prov_model_auc_diff', 'diff'], 'd3')} (95% CI {ci3(v, ['prov_model_auc_diff'])}), P = {v(['prov_model_auc_diff', 'p'], 'pv')}. "
             f"In the cardiologist-written subset the CNN at the validation threshold had sensitivity {v(ph + ['sens'], 'pct')} and specificity {v(ph + ['spec'], 'pct')}. "
             'All test ECGs were validated by a human reader. P values are unadjusted; the main-text comparison is the one with in-house Sokolow-Lyon voltage.')
-    return 'Supplementary Table S15. Label provenance: performance by origin of the initial report.', h, rows, note
+    return 'Supplementary Table S17. Label provenance: performance by origin of the initial report.', h, rows, note
 
 def s8(v, S, fx=_id):
     h = ['Training run', 'Test AUC (95% CI)', 'Average precision', 'Validation AUC', 'Best epoch', 'Threshold (max F1, validation)', 'Sensitivity', 'Specificity']
@@ -120,9 +128,9 @@ def s8(v, S, fx=_id):
         b = ['runs', 'folds_raw_mv_s' + s]; o = ['op_model'] if s == '42' else ['op_seeds', 's' + s]
         thr = v(['threshold', 'value'], 'd3') if s == '42' else v(['op_seeds', 's' + s, 'threshold'], 'd3')
         rows.append([f'Seed {s}', auc_cell(v, b), v(b + ['ap', 'ap'], 'd3'), v(b + ['val_auc'], 'd3'), v(b + ['best_epoch'], 'intnc'), thr, pct_cell(v, o, 'sens'), pct_cell(v, o, 'spec')])
-    pw = lambda k: f"{v(['seed_pairwise_delong', k, 'diff'], 'd3')} ({ci3(v, ['seed_pairwise_delong', k])}); P = {v(['seed_pairwise_delong', k, 'p'], 'pv')}"
-    note = (f"Three runs with different random seeds and otherwise identical settings. Mean AUC {v(['raw_mv_3seed', 'mean'], 'd3')} (SD {v(['raw_mv_3seed', 'sd'], 'd3')}). "
-            f"Paired AUC differences (DeLong): seed 42 minus seed 1 {pw('42_vs_1')}; seed 42 minus seed 2 {pw('42_vs_2')}; seed 1 minus seed 2 {pw('1_vs_2')}. "
+    pw = lambda k: f"{v(['seed_pairwise', k, 'diff'], 'd3')} ({ci3(v, ['seed_pairwise', k])}); P = {v(['seed_pairwise', k, 'p'], 'pv')}"
+    note = (f"PTB-XL test fold. Three runs with different random seeds and otherwise identical settings; the seed-42 run is the reported model. " + CLN[0].upper() + CLN[1:] + ". "
+            f"Paired AUC differences: seed 42 minus seed 1 {pw('42_vs_1')}; seed 42 minus seed 2 {pw('42_vs_2')}; seed 1 minus seed 2 {pw('1_vs_2')}. "
             f"Spearman correlation of predicted probabilities: {v(['seed_agreement', 'spearman_42_1'], 'd3')} (seeds 42 and 1), {v(['seed_agreement', 'spearman_42_2'], 'd3')} (42 and 2), {v(['seed_agreement', 'spearman_1_2'], 'd3')} (1 and 2). "
             f"Adding in-house Sokolow-Lyon voltage to the CNN logit in a logistic model changed the AUC by {v(['combined', 'vs_model', 'diff'], 'd3')} ({ci3(v, ['combined', 'vs_model'])}; P = {v(['combined', 'vs_model', 'p'], 'pv')}). "
             'Each run chooses its own threshold on the validation fold.')
@@ -138,8 +146,8 @@ def s9(v, S, fx=_id):
     pairs = [('raw_mv_vs_zlead', 'Millivolt minus per-lead standardized'), ('raw_mv_vs_global', 'Millivolt minus one scale per recording'), ('raw_mv_vs_zlead_amp', 'Millivolt minus standardized plus amplitudes'),
              ('zlead_amp_vs_zlead', 'Standardized plus amplitudes minus standardized'), ('global_vs_zlead', 'One scale per recording minus standardized'), ('zlead_amp_vs_global', 'Standardized plus amplitudes minus one scale')]
     for k, nm in pairs:
-        b = ['ablation', k]; rows.append([nm + ' (seed 42; DeLong)', '', f"{v(b + ['diff'], 'd3')} ({ci3(v, b)})", f"Holm P = {v(b + ['p_holm'], 'pv')}", ''])
-    note = ('All models: identical network, training recipe and data; only the input normalization differs. Paired differences use the seed-42 runs, Holm-adjusted across the six comparisons. '
+        b = ['ablation', k]; rows.append([nm + ' (seed 42)', '', f"{v(b + ['diff'], 'd3')} ({ci3(v, b)})", f"Holm P = {v(b + ['p_holm'], 'pv')}", ''])
+    note = ('PTB-XL test fold. All models: identical network, training recipe and data; only the input normalization differs. Patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals); paired differences use the seed-42 runs, Wald P from the bootstrap standard error, Holm-adjusted across the six comparisons. '
             'The three-run mean of the standardized model is ' + f"{v(['zlead_3seed', 'mean'], 'd3')} (SD {v(['zlead_3seed', 'sd'], 'd3')}).")
     return 'Supplementary Table S12. Input-normalization ablation: development models and paired comparisons.', h, rows, note
 
@@ -172,7 +180,7 @@ def s10(v, S, fx=_id):
       ['CNN specificity at PTB-XL threshold (paired set)'] + R(lambda b: pct_cell(v, b + ['op_model_paired'], 'spec')),
       ['Sokolow-Lyon \u22653.5 mV sensitivity'] + R(lambda b: pct_cell(v, b + ['op_SL'], 'sens')),
       ['Sokolow-Lyon \u22653.5 mV specificity'] + R(lambda b: pct_cell(v, b + ['op_SL'], 'spec')),
-      ['McNemar P, sensitivity / specificity (CNN vs Sokolow-Lyon)'] + R(lambda b: f"{v(b + ['mcnemar_sens_p'], 'pv')} / {v(b + ['mcnemar_spec_p'], 'pv')}"),
+      ['Exact McNemar P, sensitivity / specificity (CNN vs Sokolow-Lyon; unadjusted)'] + R(lambda b: f"{v(b + ['mcnemar_sens_p'], 'pv')} / {v(b + ['mcnemar_spec_p'], 'pv')}"),
       ['Calibration slope / calibration-in-the-large, as trained'] + R(lambda b: f"{v(b + ['cal_raw', 'slope'], 'd2')} / {v(b + ['cal_raw', 'citl'], 'd2')}"),
       ['Calibration slope / calibration-in-the-large, PTB-XL Platt'] + R(lambda b: f"{v(b + ['cal_platt', 'slope'], 'd2')} / {v(b + ['cal_platt', 'citl'], 'd2')}"),
       ['Brier score as trained (prevalence-only reference)'] + R(lambda b: f"{v(b + ['cal_raw', 'brier'], 'd3')} ({v(b + ['cal_raw', 'brier_null'], 'd3')})"),
@@ -201,8 +209,8 @@ def s10(v, S, fx=_id):
     ]
     ng = ['external', 'ningbo', 'by_sex']
     rows.append(['CNN AUC in men / women (Ningbo)', f"{auc_cell(v, ng + ['Male', 'model'])} / {auc_cell(v, ng + ['Female', 'model'])}", '', ''])
-    note = (f"Frozen seed-42 model and PTB-XL validation threshold; no retraining or local recalibration. Georgia: {v(['georgia_completeness', 'downloaded_complete'], 'int')} of {v(['georgia_completeness', 'listed_in_RECORDS'], 'int')} listed records were retrievable; "
-            f"the remaining {len(S['georgia_completeness']['http_404_on_physionet'])} record files returned HTTP 404 from the PhysioNet server. "
+    note = ("Frozen seed-42 model and PTB-XL validation threshold; no retraining or local recalibration. Eligibility, applied by the analysis code to every released record: a readable header and signal, 500 Hz sampling, 12 leads in standard order and at least 1 second of signal. "
+            "AUC 95% CIs and comparisons by DeLong's method; proportions with Wilson 95% CIs; exact McNemar P values (unadjusted) for paired sensitivity and specificity. The external releases contain no patient identifiers, so ECGs are treated as independent. "
             'The Chapman-Shaoxing cohort has too few LVH ECGs for precise comparison and is reported only here. In the label-sensitivity rows, ECGs carrying a related code without the LVH code were excluded (left ventricular high voltage in Ningbo and Chapman-Shaoxing; ventricular hypertrophy in Georgia) or, where applicable, counted as LVH; P values are unadjusted DeLong tests of the seed-42 model against Sokolow-Lyon voltage. Holm adjustment over the two comparisons (Sokolow-Lyon and Cornell voltage) within each cohort and seed.')
     return 'Supplementary Table S13. External validation: all three cohorts, all three training runs, and sensitivity analyses.', h, rows, note
 
@@ -211,12 +219,12 @@ def s11(v, S, fx=_id):
     rows = [['Standardized-input CNN, test AUC (95% CI)'] + [auc_cell(v, ['runs', f'folds_zlead_s{s}']) for s in ('42', '1', '2')]]
     for k in CRIT_ORDER:
         rows.append([f'Minus {k} (comparator AUC {v(["criteria", "s42", k, "crit_auc", "auc"], "d3")})'] +
-                    [f"{v(['criteria_zlead', s, k, 'diff'], 'sd3')} ({ci3(v, ['criteria_zlead', s, k])}); Holm P = {v(['criteria_zlead', s, k, 'p_holm'], 'pv')}" for s in ('s42', 's1', 's2')])
+                    [f"{v(['criteria_zlead', s, k, 'diff'], 'sd3')} ({ci3(v, ['criteria_zlead', s, k])}); Holm P = {v(['criteria_zlead', s, k, 'p_holm'], 'pvcl')}" for s in ('s42', 's1', 's2')])
     Z = S['criteria_zlead']
     worst = max(((Z[sd][k]['p_holm'], sd, k) for sd in Z for k in Z[sd] if k != 'Sokolow-Lyon, in-house'))
-    note = ('Per-lead standardized CNN minus each conventional comparator, PTB-XL test fold, DeLong 95% CIs; Holm adjustment across the eight comparisons within each run. '
+    note = ('Per-lead standardized CNN minus each conventional comparator, PTB-XL test fold. Patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals); Wald P from the bootstrap standard error, Holm adjustment across the eight comparisons within each run. '
             'The standardized model\'s difference from in-house Sokolow-Lyon voltage is not significant in any run, in contrast to the millivolt model (Supplementary Table S3). '
-            f"Among its other seven comparisons the largest Holm-adjusted P is {v(['criteria_zlead', worst[1], worst[2], 'p_holm'], 'pv')} (run with seed {worst[1][1:]}, versus the {worst[2]})." )
+            f"Among its other seven comparisons the largest Holm-adjusted P is {v(['criteria_zlead', worst[1], worst[2], 'p_holm'], 'pvcl')} (run with seed {worst[1][1:]}, versus the {worst[2]})." )
     return 'Supplementary Table S14. Standardized-input development model versus the eight conventional methods.', h, rows, note
 
 def s12(v, S, fx=_id):
@@ -226,7 +234,7 @@ def s12(v, S, fx=_id):
         rows.append([k, d['kind'], v(['occlusion', 'conditions', k, 'auc'], 'd3'), v(['occlusion', 'conditions', k, 'delta_auc'], 'sd3')])
     note = (f"PTB-XL test fold, seed-42 millivolt model, unoccluded AUC {v(['occlusion', 'baseline_auc'], 'd3')}. Occluded samples set to 0 mV after per-lead mean removal; time windows aligned to detected QRS complexes "
             f"(median {v(['occlusion', 'median_beats'], 'd0')} beats per ECG). Descriptive: occlusion shows what the trained network is sensitive to, not what causes the label.")
-    return 'Supplementary Table S17. Occlusion and amplitude-perturbation analysis of the millivolt model.', h, rows, note
+    return 'Supplementary Table S15. Occlusion and amplitude-perturbation analysis of the millivolt model.', h, rows, note
 
 
 
@@ -256,18 +264,18 @@ def s14(v, S, fx=_id):
             ['Indeterminate LVH-labeled ECGs excluded, n'] + [v(B(k) + ['n_excluded'], 'int') for k, _ in cols],
             ['CNN AUC (95% CI)'] + [auc_cell(v, B(k) + ['model']) for k, _ in cols]]
     for c in CRIT_ORDER:
-        rows.append([f'{c}: AUC; CNN minus method (95% CI); Holm P'] + [f"{v(B(k) + ['criteria', c, 'crit_auc', 'auc'], 'd3')}; {_cl(v, B(k) + ['criteria', c])}; {v(B(k) + ['criteria', c, 'p_holm'], 'pv')}" for k, _ in cols])
+        rows.append([f'{c}: AUC; CNN minus method (95% CI); Holm P'] + [f"{v(B(k) + ['criteria', c, 'crit_auc', 'auc'], 'd3')}; {_cl(v, B(k) + ['criteria', c])}; {v(B(k) + ['criteria', c, 'p_holm'], 'pvcl')}" for k, _ in cols])
     note = ('PTB-XL test fold, frozen seed-42 model. LVH-positive: LVH statement at or above the SCP-ECG likelihood level shown; LVH-labeled ECGs below that level were excluded as indeterminate, and all other ECGs were negative. '
-            'DeLong 95% CIs and paired tests (ECG level); Holm adjustment across the eight comparisons within each definition. The primary column uses DeLong intervals; patient-cluster intervals for the primary definition are in Table 2.')
+            'Patient-cluster bootstrap 95% CIs (2,000 resamples of the 1,904 test-fold patients with all their ECGs; percentile intervals); Wald P from the bootstrap standard error, Holm adjustment across the eight comparisons within each definition. The primary column reproduces Table 2.')
     return 'Supplementary Table S7. Sensitivity analyses by SCP-ECG likelihood level of the LVH statement.', h, rows, note
 
 def s15(v, S, fx=_id):
     C = ['add', 'cluster']; O = ['add', 'one_per_patient']
-    h = ['Comparator', 'All ECGs, DeLong: difference (95% CI)', 'All ECGs, patient-cluster bootstrap: difference (95% CI); Holm P', 'One random ECG per patient: difference (95% CI); Holm P', 'First ECG per patient: difference (95% CI); Holm P']
-    rows = [['CNN AUC (95% CI)', auc_cell(v, ['runs', 'folds_raw_mv_s42']), auc_cell(v, C + ['model']), auc_cell(v, O + ['random', 'model']), auc_cell(v, O + ['first', 'model'])],
+    h = ['Comparator', 'All ECGs, ECG-level DeLong (reference): difference (95% CI)', 'All ECGs, patient-cluster bootstrap: difference (95% CI); Holm P', 'One random ECG per patient: difference (95% CI); Holm P', 'First ECG per patient: difference (95% CI); Holm P']
+    rows = [['CNN AUC (95% CI)', auc_cell(v, ['runs', 'folds_raw_mv_s42', 'delong']), auc_cell(v, C + ['model']), auc_cell(v, O + ['random', 'model']), auc_cell(v, O + ['first', 'model'])],
             ['ECGs; LVH ECGs', f"{v(['cohort', 'test_ecgs'], 'int')}; {v(['cohort', 'test_lvh'], 'int')}", f"{v(C + ['n_ecgs'], 'int')}; {v(['cohort', 'test_lvh'], 'int')}", f"{v(O + ['random', 'n'], 'int')}; {v(O + ['random', 'n_pos'], 'int')}", f"{v(O + ['first', 'n'], 'int')}; {v(O + ['first', 'n_pos'], 'int')}"]]
     for c in CRIT_ORDER:
-        rows.append([c, _cl(v, ['criteria', 's42', c]), f"{_cl(v, C + ['criteria', 's42', c])}; {v(C + ['criteria', 's42', c, 'p_holm'], 'pvcl')}",
+        rows.append([c, _cl(v, ['criteria_delong', 's42', c]), f"{_cl(v, C + ['criteria', 's42', c])}; {v(C + ['criteria', 's42', c, 'p_holm'], 'pvcl')}",
                      f"{_cl(v, O + ['random', 'criteria', c])}; {v(O + ['random', 'criteria', c, 'p_holm'], 'pv')}", f"{_cl(v, O + ['first', 'criteria', c])}; {v(O + ['first', 'criteria', c, 'p_holm'], 'pv')}"])
     op = C + ['op']
     rows.append(['CNN sensitivity / specificity at 0.766, patient-cluster 95% CI', '\u2014', f"{pct_cell(v, op, 'sens')} / {pct_cell(v, op, 'spec')}", f"{pct_cell(v, O + ['random', 'op'], 'sens')} / {pct_cell(v, O + ['random', 'op'], 'spec')}", f"{pct_cell(v, O + ['first', 'op'], 'sens')} / {pct_cell(v, O + ['first', 'op'], 'spec')}"])
@@ -294,7 +302,7 @@ def s16(v, S, fx=_id):
     for pt in ('0.05', '0.1', '0.2'):
         rows.append([f"Net benefit at threshold probability {fx(str(int(round(float(pt) * 100))), 'decision-curve threshold (%)')}%: CNN / Sokolow-Lyon / refer all"] +
                     [f"{v(Dd + [d, 'summary', pt, 'model'], 'd4')} / {v(Dd + [d, 'summary', pt, 'sl35'], 'd4')} / {v(Dd + [d, 'summary', pt, 'treat_all'], 'd4')}" for _, d in dk])
-    note = ('Operating characteristics at the unchanged PTB-XL validation threshold (0.766), Wilson 95% CIs, ECG level (patient-cluster intervals for PTB-XL are in Table 2). False positives per 1,000 ECGs use all analysed ECGs as the denominator; per 1,000 ECGs without LVH use ECGs without the LVH label. '
+    note = ('Operating characteristics at the unchanged PTB-XL validation threshold (0.766). 95% CIs: patient-cluster bootstrap for PTB-XL; Wilson, ECG level, for the external cohorts (no patient identifiers released). False positives per 1,000 ECGs use all analysed ECGs as the denominator; per 1,000 ECGs without LVH use ECGs without the LVH label. '
             'Decision curves: PTB-XL probabilities were Platt-recalibrated on fold 9 and evaluated on fold 10 (main text, Figure 4). External net benefit is exploratory (Supplementary Figure S5): a logistic recalibration was fitted on a stratified random half of each cohort (fixed seed) and net benefit was evaluated on the other half; uncalibrated external probabilities were not used.')
     return 'Supplementary Table S16. Clinical utility at the PTB-XL threshold and net benefit.', h, rows, note
 
@@ -316,4 +324,4 @@ def s17(v, S, fx=_id):
             'These statistics describe agreement between two automated measurement systems, not accuracy against manual measurement.')
     return 'Supplementary Table S8. Agreement between in-house and GE 12SL measurement of Sokolow-Lyon and Cornell voltage.', h, rows, note
 
-SUPP = [s13, s1, s2, s3, s4, s15, s14, s17, s5, s8, s6, s9, s10, s11, s7, s16, s12]  # ordered by first citation; function names keep their original index
+SUPP = [s13, s1, s2, s3, s4, s15, s14, s17, s5, s8, s6, s9, s10, s11, s12, s16, s7]  # ordered by first citation; function names keep their original index

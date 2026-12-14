@@ -16,6 +16,7 @@ def v(path, fmt):
     f = {'d0': '{:.0f}', 'd1': '{:.1f}', 'd2': '{:.2f}', 'd3': '{:.3f}', 'd4': '{:.4f}'}
     if fmt in f: s = f[fmt].format(x); return MINUS + s[1:] if s.startswith('-') else s
     if fmt == 'sd3': return (MINUS if x < 0 else '+') + f'{abs(x):.3f}'
+    if fmt == 'pp1': s = f'{100 * x:.1f}'; return MINUS + s[1:] if s.startswith('-') else s
     if fmt == 'pct': return f'{100 * x:.1f}%'
     if fmt == 'pct0': return f'{100 * x:.1f}'
     if fmt == 'pct2': return f'{100 * x:.2f}%'
