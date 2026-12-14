@@ -49,7 +49,7 @@ No data are included. Download them from the official sources (all are open acce
 | ecg-arrhythmia (Chapman-Shaoxing and Ningbo) | 1.0.0 | https://physionet.org/content/ecg-arrhythmia/1.0.0/ |
 | PhysioNet/Computing in Cardiology Challenge 2021, training/georgia | 1.0.3 | https://physionet.org/content/challenge-2021/1.0.3/ |
 
-`bash scripts/00_download_data.sh` downloads all four into `data/` (`DATASETS=georgia` selects one). Georgia is fetched folder by folder, because the release lists some records in the RECORDS file of one folder and stores them in the next; the script then reports how many records are stored and whether any listed record is missing. Which external records are analysed is decided by `scripts/02_external_inference.py` from each record itself (sampling rate, lead order, readability, at least 1 s of signal), and the reason is written for every record. To use copies you already have, set `PTBXL_DIR`, `PTBXL_WF`, `PTBXL_PLUS_DIR`, `NINGBO_DIR` and `GEORGIA_DIR` (defaults and layout are at the top of `src/common.py`).
+`bash scripts/00_download_data.sh` downloads all four into `data/` (`DATASETS=georgia` selects one) with parallel connections, from PhysioNet's open-data mirror on AWS where one exists (PTB-XL, PTB-XL+ and ecg-arrhythmia) and from PhysioNet otherwise; running the script again resumes a partial download. Files are taken from the folder listings rather than the RECORDS files, because the Georgia release lists some records in the RECORDS file of one folder and stores them in the next; the script then reports how many Georgia records are stored and whether any listed record is missing. Which external records are analysed is decided by `scripts/02_external_inference.py` from each record itself (sampling rate, lead order, readability, at least 1 s of signal), and the reason is written for every record. To use copies you already have, set `PTBXL_DIR`, `PTBXL_WF`, `PTBXL_PLUS_DIR`, `NINGBO_DIR` and `GEORGIA_DIR` (defaults and layout are at the top of `src/common.py`).
 
 ### How to cite the data
 
@@ -99,6 +99,10 @@ python src/train.py --src <directory with dataset.py, model.py and a link to the
 ```
 
 Use `--norm zlead`, `global` or `zlead_amp` for the other input variants. The networks were trained on an Apple M1 Max with PyTorch 2.10 and Python 3.10 (Metal Performance Shaders backend); one model took about 37 minutes. A different software stack will not reproduce the checkpoints bit for bit.
+
+## Use of generative AI
+
+Analysis code and documentation were written with the assistance of Claude Opus 5.5, a generative AI assistant. The authors reviewed all code, outputs and text and take full responsibility for them.
 
 ## Citation and licence
 

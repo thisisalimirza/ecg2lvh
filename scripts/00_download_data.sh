@@ -4,20 +4,21 @@
 #   PTB-XL+ v1.0.1 (GE 12SL features/statements)       https://physionet.org/content/ptb-xl-plus/1.0.1/
 #   ecg-arrhythmia v1.0.0 (Chapman-Shaoxing + Ningbo) https://physionet.org/content/ecg-arrhythmia/1.0.0/
 #   Challenge 2021 v1.0.3, training/georgia            https://physionet.org/content/challenge-2021/1.0.3/
-# DATASETS selects a subset, for example DATASETS="georgia" (default: all four).
-# Georgia is downloaded folder by folder (g1 to g11). The release lists some records in the RECORDS file of one folder
-# while storing them in the next folder; whole-folder download retrieves every stored record, and the check below
-# reports any record that a RECORDS file lists but that was not found in any folder.
+# DATASETS selects a subset, for example DATASETS="georgia" (default: all four); THREADS sets parallel connections (16).
+# Files are taken from PhysioNet's directory listings, folder by folder. For Georgia this matters: the release lists some
+# records in the RECORDS file of one folder while storing them in the next, and the check below reports any record that a
+# RECORDS file lists but that was not found in any folder. Running the script again resumes a partial download.
 set -euo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd)
 D=${DATA_DIR:-$(pwd)/data}; mkdir -p "$D"; cd "$D"
-SEL=${DATASETS:-"ptbxl ptbxlplus ecg-arrhythmia georgia"}
-W="wget -r -N -c -np -nH --cut-dirs=3 -q --show-progress -e robots=off"
+SEL=${DATASETS:-"ptbxl ptbxlplus ecg-arrhythmia georgia"}; N=${THREADS:-16}
+F="python3 $HERE/fetch_physionet.py"
 for s in $SEL; do
   case $s in
-    ptbxl)          $W -P ptbxl https://physionet.org/files/ptb-xl/1.0.3/ ;;
-    ptbxlplus)      $W -P ptbxlplus https://physionet.org/files/ptb-xl-plus/1.0.1/ ;;
-    ecg-arrhythmia) $W -P ecg-arrhythmia https://physionet.org/files/ecg-arrhythmia/1.0.0/ ;;
-    georgia)        $W -P georgia https://physionet.org/files/challenge-2021/1.0.3/training/georgia/ ;;
+    ptbxl)          $F https://physionet.org/files/ptb-xl/1.0.3/ ptbxl $N ;;
+    ptbxlplus)      $F https://physionet.org/files/ptb-xl-plus/1.0.1/ ptbxlplus $N ;;
+    ecg-arrhythmia) $F https://physionet.org/files/ecg-arrhythmia/1.0.0/ ecg-arrhythmia $N ;;
+    georgia)        $F https://physionet.org/files/challenge-2021/1.0.3/training/georgia/ georgia $N ;;
     *) echo "unknown dataset $s"; exit 1 ;;
   esac
 done
